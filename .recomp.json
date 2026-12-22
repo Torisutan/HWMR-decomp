@@ -1,0 +1,14 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Hot Wheels Micro Racers",
+  "system": "PC (Windows)",
+  "type": "decomp",
+  "status": "in-progress",
+  "toolchain": "MSVC 6.0",
+  "approach": "Matching C and C++ decompilation of the PC release: each function byte-identical under the original MSVC 6.0 SP3 compiler.",
+  "notes": "All functions of the game are written and link to a complete exe that runs the menu and races; the ones that are not byte-identical yet are listed in config/progress.csv. The repository contains no files of the game; you need your own copy.",
+  "original": [
+    { "sha1": "fde8ccf6299e73d524ae7ab0d7c05536d2a703ad" }
+  ],
+  "tags": ["matching", "msvc6", "directx7", "c", "cpp"]
+}

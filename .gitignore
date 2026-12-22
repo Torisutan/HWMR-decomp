@@ -1,0 +1,11 @@
+orig/
+build/
+tools/msvc*/
+tools/dx7sdk/
+.venv/
+__pycache__/
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb

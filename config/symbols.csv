@@ -1,0 +1,24 @@
+address,name,evidence
+00450a40,SetSpanStep,inferred; hand-written assembler module (unaligned; MASM objects in the Rich header)
+00450af3,FillSpan,inferred; same assembler module
+00450c19,FillSpanSemi,inferred; same assembler module; takes the blend table as sixth argument
+00450a60,FillSpanFlat,inferred; same assembler module; writes one byte value
+00450ac0,FillSpanGouraud,inferred; same assembler module; steps a table index
+00450b83,FillSpanShade,inferred; same assembler module; looks texels up in a shade row
+00451d40,DirectInputCreateA,dinput.lib; called with hInstance and 0x0700
+0045d680,GUID_SysKeyboard,dxguid.lib; the value of the GUID
+0045d690,GUID_SysMouse,dxguid.lib; the value of the GUID
+0045d730,IID_IDirectInputDevice2A,dxguid.lib; the value of the GUID
+0045d780,c_dfDIMouse,dinput.lib; size and number of objects (16 bytes, 7)
+0045d798,c_dfDIKeyboard,dinput.lib; size and number of objects (256 bytes, 256)
+0045d7b0,c_dfDIJoystick,dinput.lib; size and number of objects (80 bytes, 44)
+0045d740,IID_IDirect3DTexture2,dxguid.lib; the value of the GUID
+0045d750,IID_IDirect3DHALDevice,dxguid.lib; the value of the GUID
+0045d760,IID_IDirect3D3,dxguid.lib; the value of the GUID
+0045d770,IID_IDirectDraw4,dxguid.lib; the value of the GUID
+0045aadd,strdup,CRT function; library.csv has it as __mbsdup which is the same code
+00450cba,DirectDrawCreate,ddraw.lib; jump to the import
+00450cc0,DirectDrawEnumerateExA,ddraw.lib; jump to the import
+0045dd38,filebuf::openprot,"library constant: default third argument of the ifstream and ofstream constructors, holds 420"
+00450cb4,DirectSoundCreate,"jump to the function that dsound.dll exports as number 1; from dsound.lib"
+0045274b,srand,"C runtime: stores the argument where rand (00452755) reads it; called with time(0)"
