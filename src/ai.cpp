@@ -51,7 +51,7 @@ void aiUpdate(void)
         limit = (int)(40000000.0 / speed);
         if (limit > 400000)
             limit = 400000;
-        factor = levelSpeeds[gameLevel] * 0.005;
+        factor = levelSpeeds[settings.gameLevel] * 0.005;
         factor += 1.0;
         cars[i].gateTime += unk468f90;
         if (cars[i].gateTime > limit)
@@ -96,7 +96,7 @@ void aiUpdate(void)
         car->steerWish = steer;
         approach(&car->steer, 20, 20, steer);
         car->lastSteer = car->steer;
-        wish = (int)((levelSpeeds[gameLevel] + car->gate->unk46 * 10) * kindSkills[car->kind]);
+        wish = (int)((levelSpeeds[settings.gameLevel] + car->gate->unk46 * 10) * kindSkills[car->kind]);
         if (back)
             wish = -wish;
         if (car->speed < wish) {
@@ -106,7 +106,7 @@ void aiUpdate(void)
         } else {
             car->gas = 0;
             if (back)
-                car->reverse = levelSpeeds[gameLevel] * 4 + 100;
+                car->reverse = levelSpeeds[settings.gameLevel] * 4 + 100;
             else
                 car->unk32c = 150;
         }

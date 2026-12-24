@@ -55,10 +55,10 @@ void ControlItem::Next()
     int *other;
     int i;
 
-    if (value == &controls[0].device)
-        other = &controls[1].device;
+    if (value == &settings.controls[0].device)
+        other = &settings.controls[1].device;
     else
-        other = &controls[0].device;
+        other = &settings.controls[0].device;
     objects[choice]->unk01 = 0;
     for (i = choice + 1;; i++) {
         if (i == CONTROL_MOUSE + 1 && joystickCount == 0)
@@ -80,10 +80,10 @@ void ControlItem::Previous()
     int *other;
     int i;
 
-    if (value == &controls[0].device)
-        other = &controls[1].device;
+    if (value == &settings.controls[0].device)
+        other = &settings.controls[1].device;
     else
-        other = &controls[0].device;
+        other = &settings.controls[0].device;
     objects[choice]->unk01 = 0;
     for (i = choice - 1;; i--) {
         if (i == CONTROL_MOUSE + 1 && joystickCount == 0)
@@ -140,7 +140,7 @@ void KindItem::Refresh()
     if (kindTaken[kind] == 1) {
         do {
             Next();
-        } while (!kindsUnlocked[*value]);
+        } while (!settings.kindsUnlocked[*value]);
         kindTaken[kind] = 1;
     } else {
         kindTaken[kind] = 1;
@@ -233,7 +233,7 @@ bool KindItem::CanLeave()
 {
     if (cheats.allCars == true)
         return true;
-    if (kindsUnlocked[*value])
+    if (settings.kindsUnlocked[*value])
         return true;
     return false;
 }
@@ -241,7 +241,7 @@ bool KindItem::CanLeave()
 // FUNCTION: HOTWHEELS 0x004261c0
 void KindItem::Draw()
 {
-    kindLocked = !kindsUnlocked[*value];
+    kindLocked = !settings.kindsUnlocked[*value];
     menuSprites.DrawBars(50, *value);
 }
 
@@ -338,16 +338,16 @@ void ExitItem::Press()
 // FUNCTION: HOTWHEELS 0x00426330
 void StartOneItem::Press()
 {
-    twoPlayers = 0;
-    triesLeft = 3;
+    settings.twoPlayers = 0;
+    settings.triesLeft = 3;
     mainFunc = menuLeave;
 }
 
 // FUNCTION: HOTWHEELS 0x00426350
 void StartTwoItem::Press()
 {
-    twoPlayers = 1;
-    triesLeft = 3;
+    settings.twoPlayers = 1;
+    settings.triesLeft = 3;
     mainFunc = menuLeave;
 }
 

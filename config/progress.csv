@@ -280,7 +280,7 @@ address,name,file,bytes,identical
 00426970,Menu::AddSetting,src/menulist.cpp,144,1
 00426a00,Menu::AddChoice,src/menulist.cpp,80,1
 00426a50,Menu::Clear,src/menulist.cpp,48,1
-00426a80,optionsDefault,src/options.cpp,304,0
+00426a80,optionsDefault,src/options.cpp,304,1
 00426bb0,prizeUnlock,src/options.cpp,32,1
 00426bd0,prizeLocked,src/options.cpp,32,1
 00426bf0,optionsLoad,src/options.cpp,368,1
@@ -288,7 +288,7 @@ address,name,file,bytes,identical
 00426ec0,MenuSprites::Init,src/menusprites.cpp,144,1
 00426f50,MenuSprites::Exit,src/menusprites.cpp,16,1
 00426f60,MenuSprites::Draw,src/menusprites.cpp,80,1
-00426fb0,MenuSprites::DrawMode,src/menusprites.cpp,272,0
+00426fb0,MenuSprites::DrawMode,src/menusprites.cpp,272,1
 004270c0,MenuSprites::DrawBars,src/menusprites.cpp,944,0
 00427470,MenuSprites::Mouse,src/menusprites.cpp,736,1
 00427750,MenuSprites::Press,src/menusprites.cpp,16,1
@@ -411,7 +411,7 @@ address,name,file,bytes,identical
 004327e0,wheelSet2,src/cars.c,48,1
 00432810,wheelSet3,src/cars.c,48,1
 00432840,wheelMove0,src/cars.c,1568,0
-00432e60,wheelMove1,src/cars.c,1568,0
+00432e60,wheelMove1,src/cars.c,1568,1
 00433480,wheelMove2,src/cars.c,1568,0
 00433ab0,wheelMove3,src/cars.c,1568,0
 004340e0,bodyMove,src/cars.c,64,1
@@ -425,7 +425,7 @@ address,name,file,bytes,identical
 00436490,carFriction,src/forces.c,2464,1
 00436e30,carsDrive,src/forces.c,4160,1
 00437e70,motorPush,src/forces.c,784,1
-00438180,motorStep,src/forces.c,240,0
+00438180,motorStep,src/forces.c,240,1
 00438270,bodySpeed,src/forces.c,48,1
 004382a0,bodyTurnSpeed,src/forces.c,416,1
 00438440,bodyPlaceSpeed,src/forces.c,432,1
@@ -611,7 +611,7 @@ address,name,file,bytes,identical
 00449bc0,ScreenEffect::Step,src/shockwave.cpp,112,1
 00449c30,ScreenEffect::Advance,src/shockwave.cpp,240,1
 00449d20,ScreenEffect::Spread,src/shockwave.cpp,208,0
-00449df0,ScreenEffect::Stamp,src/shockwave.cpp,336,0
+00449df0,ScreenEffect::Stamp,src/shockwave.cpp,336,1
 00449f40,ScreenEffect::Bend2,src/shockwave.cpp,1584,0
 0044a580,ScreenEffect::Bend4,src/shockwave.cpp,2256,0
 0044ae50,ScreenEffect::Bend5,src/shockwave.cpp,2992,0

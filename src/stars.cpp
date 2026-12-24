@@ -40,17 +40,17 @@ void HiddenStars::Init()
     found[0] = 0;
     found[1] = 0;
     found[2] = 0;
-    if (world == 0) {
+    if (settings.world == 0) {
         places[0] = objectFind("NUL_HIDDEN_BOX");
         places[1] = objectFind("NUL_HIDDEN_SNORKEL");
         places[2] = objectFind("NUL_HIDDEN_TORN");
     }
-    if (world == 1) {
+    if (settings.world == 1) {
         places[0] = objectFind("NUL_HIDDEN_ORM");
         places[1] = objectFind("NUL_HIDDEN_TUNNEL");
         places[2] = objectFind("NUL_HIDDEN_PUCK");
     }
-    if (world == 2) {
+    if (settings.world == 2) {
         places[0] = objectFind("NUL_HIDDEN_PENN");
         places[1] = objectFind("NUL_HIDDEN_BOK");
         places[2] = objectFind("NUL_HIDDEN_BOKHAL");
@@ -214,10 +214,10 @@ short HiddenStars::Count()
 // FUNCTION: HOTWHEELS 0x0044d2c0
 void HiddenStars::Found(short car, short place)
 {
-    if (prizeLocked(prizeKinds[world]) == 1) {
+    if (prizeLocked(prizeKinds[settings.world]) == 1) {
         found[place] = 1;
         if (Count() == 3) {
-            prizeUnlock(prizeKinds[world]);
+            prizeUnlock(prizeKinds[settings.world]);
             soundPlayer.Play(0, sounds[20], 0, 22050, 0);
         }
     }
@@ -281,11 +281,11 @@ void HiddenStars::Go(short car, short number)
     gate[car] = cars[car].gate;
     objectMove(cars[car].body, x, y, z, 2);
     state = &BODY(cars[car].body)->state;
-    if (world == 0)
+    if (settings.world == 0)
         state->angles[1] = 0;
-    if (world == 1)
+    if (settings.world == 1)
         state->angles[1] = 0;
-    if (world == 2)
+    if (settings.world == 2)
         state->angles[1] = 0;
     objectRotate(cars[car].body, 0, state->angles[1], 0, 2);
     coordUpdate(cars[car].body->coord);

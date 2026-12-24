@@ -2,6 +2,8 @@
 #ifndef RACE_H
 #define RACE_H
 
+#include "settings.h"
+
 #define DEGREE 182
 #define DUSTS 100
 #define DUST_FRAMES 7      /* each is shown for two steps */
@@ -271,10 +273,7 @@ extern PictureWriter pictureWriter;
 extern Records records;
 extern Trails trails;
 extern "C" Object *treeRoot;
-extern int gameMode;
-extern "C" int twoPlayers;
 extern int raceStage;
-extern int screenSize;
 extern Object *playerCameras[2];
 extern CameraCall *cameraCalls0[2];
 extern CameraCall *cameraCalls1[2];
@@ -317,9 +316,6 @@ extern CameraCall *prizeCall;
 extern "C" Object *startObject;
 extern "C" Object *treeWorld;
 extern "C" Texture *hudTexture;
-extern "C" int gameLevel;
-extern "C" int world;
-extern int raceWon;
 extern short raceFade;
 extern char unk468fc0;
 extern char prizeTaken;

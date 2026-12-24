@@ -256,24 +256,24 @@ int inputRead(void)
     }
 
     for (i = 0; i < PLAYERS; i++) {
-        if (!raceTwoPlayers && i == 1)
+        if (!settings.raceTwoPlayers && i == 1)
             break;
         pads[i].buttons = 0;
         pads[i].x = 0;
         pads[i].y = 0;
-        if (controls[i].keys[0] != -1 && keys[controls[i].keys[0]])
+        if (settings.controls[i].keys[0] != -1 && keys[settings.controls[i].keys[0]])
             pads[i].buttons |= PADRup;
-        if (controls[i].keys[1] != -1 && keys[controls[i].keys[1]])
+        if (settings.controls[i].keys[1] != -1 && keys[settings.controls[i].keys[1]])
             pads[i].buttons |= PADRdown;
-        if (controls[i].keys[2] != -1 && keys[controls[i].keys[2]])
+        if (settings.controls[i].keys[2] != -1 && keys[settings.controls[i].keys[2]])
             pads[i].buttons |= PADRleft;
-        if (controls[i].keys[3] != -1 && keys[controls[i].keys[3]])
+        if (settings.controls[i].keys[3] != -1 && keys[settings.controls[i].keys[3]])
             pads[i].buttons |= PADRright;
-        if (controls[i].keys[4] != -1 && keys[controls[i].keys[4]])
+        if (settings.controls[i].keys[4] != -1 && keys[settings.controls[i].keys[4]])
             pads[i].buttons |= PADLdown;
-        if (controls[i].keys[5] != -1 && keys[controls[i].keys[5]])
+        if (settings.controls[i].keys[5] != -1 && keys[settings.controls[i].keys[5]])
             pads[i].buttons |= PADLup;
-        if (!raceTwoPlayers || controls[i].device == CONTROL_MOUSE) {
+        if (!settings.raceTwoPlayers || settings.controls[i].device == CONTROL_MOUSE) {
             if (!mouse->GetDeviceState(sizeof(state), &state)) {
                 if (state.lX * MOUSE_SPEED > 32767)
                     pads[i].x = 32767;
@@ -329,7 +329,7 @@ int inputRead(void)
         if (pads[i].y > 0)
             pads[i].buttons |= PADRdown;
         /* two players on one keyboard need not hold the accelerator */
-        if (raceTwoPlayers == 1 && controls[0].device == CONTROL_KEYBOARD && controls[1].device == CONTROL_KEYBOARD)
+        if (settings.raceTwoPlayers == 1 && settings.controls[0].device == CONTROL_KEYBOARD && settings.controls[1].device == CONTROL_KEYBOARD)
             pads[i].buttons |= PADRup;
     }
     return 1;

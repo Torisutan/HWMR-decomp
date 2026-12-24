@@ -125,14 +125,14 @@ int gameInit(void)
     int i;
     ScreenEffect *effect;
 
-    if (world == 1)
-        world = 2;
-    else if (world == 2)
-        world = 1;
+    if (settings.world == 1)
+        settings.world = 2;
+    else if (settings.world == 2)
+        settings.world = 1;
     raceFade = -1;
     unk468fc0 = 0;
     raceQuit = 0;
-    raceTwoPlayers = twoPlayers;
+    settings.raceTwoPlayers = settings.twoPlayers;
     gameHeap = memHeapCreate("GAME");
     renderInit(4000);
     animInit(100, 10);
@@ -141,11 +141,11 @@ int gameInit(void)
     textInit(30, 255);
     skidInit();
     trails.Init();
-    if (screenSize == 0)
+    if (settings.screenSize == 0)
         screenModeSet(screenModeGet(&mode, 0, 1, 0));
-    else if (screenSize == 1)
+    else if (settings.screenSize == 1)
         screenModeSet(screenModeGet(&mode, 1, 1, 0));
-    else if (screenSize == 2)
+    else if (settings.screenSize == 2)
         screenModeSet(screenModeGet(&mode, 2, 1, 0));
     backColorSet(0, 0, 0);
     dd.ClearPalette();
@@ -155,13 +155,13 @@ int gameInit(void)
     dd.Flip();
     dd.OffscreenToBack();
     dd.Flip();
-    trackLoad(world);
+    trackLoad(settings.world);
     for (object = objectLists[7]; object; object = object->next) {
         if (strstr(object->name, "HIDE"))
             object->unk01 = 0;
     }
-    if (world == 0) {
-        if (twoPlayers == 1 && screenSize == 0)
+    if (settings.world == 0) {
+        if (settings.twoPlayers == 1 && settings.screenSize == 0)
             tga = fileLoad(gameHeap, "data\\wave\\hud_low.tga");
         else
             tga = fileLoad(gameHeap, "data\\wave\\hud_high.tga");
@@ -172,8 +172,8 @@ int gameInit(void)
         animPlay(0, objectFind("GFS_VATTEN"), animSetFind("ANM_WATER0"), 0x800, 8);
         animPlay(0, objectFind("GFS_VATTEN2"), animSetFind("ANM_WATER0"), 0x800, 8);
     }
-    if (world == 1) {
-        if (twoPlayers == 1 && screenSize == 0)
+    if (settings.world == 1) {
+        if (settings.twoPlayers == 1 && settings.screenSize == 0)
             tga = fileLoad(gameHeap, "data\\slumber\\hud_low.tga");
         else
             tga = fileLoad(gameHeap, "data\\slumber\\hud_high.tga");
@@ -182,8 +182,8 @@ int gameInit(void)
         fontSmall = fontLoad("data\\slumber\\hw_small.txt", hudTexture, 0, 223);
         fontLarge = fontLoad("data\\slumber\\hw_medium.txt", hudTexture, 0, 237);
     }
-    if (world == 2) {
-        if (twoPlayers == 1 && screenSize == 0)
+    if (settings.world == 2) {
+        if (settings.twoPlayers == 1 && settings.screenSize == 0)
             tga = fileLoad(gameHeap, "data\\office\\hud_low.tga");
         else
             tga = fileLoad(gameHeap, "data\\office\\hud_high.tga");
@@ -242,16 +242,16 @@ int gameInit(void)
     sounds[43] = soundPlayer.Load("data\\sound\\vehicles1\\04_whattadrag_t.wav");
     sounds[44] = soundPlayer.Load("data\\sound\\vehicles1\\05_general_st.wav");
 
-    if (world == 0)
+    if (settings.world == 0)
         cdPlayer.Play(2);
-    if (world == 1)
+    if (settings.world == 1)
         cdPlayer.Play(4);
-    if (world == 2)
+    if (settings.world == 2)
         cdPlayer.Play(3);
-    if (gameMode == 0 || gameMode == 1 || gameMode == 2)
+    if (settings.gameMode == 0 || settings.gameMode == 1 || settings.gameMode == 2)
         carCount = 4;
-    else if (gameMode == 3)
-        carCount = twoPlayers ? 2 : 1;
+    else if (settings.gameMode == 3)
+        carCount = settings.twoPlayers ? 2 : 1;
     carTotal = carCount;
     carsInit();
     raceInit();
@@ -260,18 +260,18 @@ int gameInit(void)
         playerCameras[i] = cameraCreate((Coord *)startObject->root->owner);
         CAMERA(playerCameras[i])->unk00 = 18000;
         CAMERA(playerCameras[i])->unk00 = 25000;
-        if (screenSize == 0) {
+        if (settings.screenSize == 0) {
             CAMERA(playerCameras[i])->unk04 = mode.w * 4500 / 320;
             radiusScale = 4096;
-        } else if (screenSize == 1) {
+        } else if (settings.screenSize == 1) {
             CAMERA(playerCameras[i])->unk04 = mode.w * 4500 / 320;
             radiusScale = 4800;
-        } else if (screenSize == 2) {
+        } else if (settings.screenSize == 2) {
             CAMERA(playerCameras[i])->unk04 = mode.w * 4500 / 320;
             radiusScale = 7000;
         }
     }
-    if (!twoPlayers) {
+    if (!settings.twoPlayers) {
         cameraShow(playerCameras[0], 1);
         startCalls[0] = cameraAddCall(playerCameras[0], startCamera, cars, 0, 1);
         cameraCalls1[0] = cameraAddCall(playerCameras[0], raceHud, cars, 0, 1);
@@ -298,11 +298,11 @@ int gameInit(void)
     objectMove(turnedCamera, 0, 0, 0, MOVE_LOCAL);
     objectRotate(turnedCamera, 0, 0, 0, MOVE_LOCAL);
     CAMERA(turnedCamera)->unk00 = 25000;
-    if (screenSize == 0)
+    if (settings.screenSize == 0)
         CAMERA(turnedCamera)->unk04 = mode.w * 4096 / 320;
-    else if (screenSize == 1)
+    else if (settings.screenSize == 1)
         CAMERA(turnedCamera)->unk04 = mode.w * 4096 / 320;
-    else if (screenSize == 2)
+    else if (settings.screenSize == 2)
         CAMERA(turnedCamera)->unk04 = mode.w * 4096 / 320;
     effect = new ScreenEffect;
     screenEffect = effect;
@@ -353,7 +353,7 @@ int gameUpdate(void)
         }
         if (KEY_HIT(DIK_T)) {
             strcpy(path, "c:\\TPage");
-            strcat(path, world == 0 ? "Wave" : world == 1 ? "Slumber" : "Office");
+            strcat(path, settings.world == 0 ? "Wave" : settings.world == 1 ? "Slumber" : "Office");
             pictureWriter.WriteTexturePages(path);
         }
         if (KEY_HIT(DIK_D))
@@ -393,7 +393,7 @@ int gameUpdate(void)
     aiUpdate();
     logPrint("gameUpdate", "aiUpdate");
     animsUpdate();
-    if (twoPlayers == 1)
+    if (settings.twoPlayers == 1)
         soundPlayer.Step(10, playerCameras[0], playerCameras[1]);
     else
         soundPlayer.Step(10, playerCameras[0], 0);
@@ -463,7 +463,7 @@ void fadeDraw(void)
     if (raceFade < 0)
         return;
     step = raceFade++;
-    for (i = 0; i <= twoPlayers; i++) {
+    for (i = 0; i <= settings.twoPlayers; i++) {
         if (i == 1 && unk468fc0 == 1)
             return;
         camera = playerCameras[i];
@@ -564,10 +564,10 @@ int gameExit(void)
     renderExit();
     treeExit();
     memHeapDestroy(gameHeap);
-    if (world == 1)
-        world = 2;
-    else if (world == 2)
-        world = 1;
+    if (settings.world == 1)
+        settings.world = 2;
+    else if (settings.world == 2)
+        settings.world = 1;
     mainFunc = menuInit;
     mainExit = 0;
     return 0;
@@ -741,7 +741,7 @@ void padsDrive(void)
     short pad;
     Car *car;
 
-    for (i = 0; i < twoPlayers + 1; i++) {
+    for (i = 0; i < settings.twoPlayers + 1; i++) {
         car = cars + i;
         pad = i;
         if (firstOut == 1)

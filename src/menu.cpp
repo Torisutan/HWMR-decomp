@@ -270,7 +270,7 @@ int menuInit()
     menuOne.items[menuOne.count]->objects[0]->unk01 = 0;
     menuOne.items[menuOne.count]->choice = 0;
     menuOne.count++;
-    menuOne.AddKind(&controls[0].kind);
+    menuOne.AddKind(&settings.controls[0].kind);
     menuOne.AddChoice(objectFind("GFX_DEORA2__"));
     menuOne.AddChoice(objectFind("GFX_TRACKT__"));
     menuOne.AddChoice(objectFind("GFX_SCREAMINHAULER__"));
@@ -278,11 +278,11 @@ int menuInit()
     menuOne.AddChoice(objectFind("GFX_TAILDRAGGER__"));
     menuOne.AddChoice(objectFind("GFX_TURBOFLAME__"));
     menuOne.AddChoice(objectFind("GFX_WHATADRAG__"));
-    menuOne.AddSetting(&world);
+    menuOne.AddSetting(&settings.world);
     menuOne.AddChoice(objectFind("GFX_WAVEWATCH__"));
     menuOne.AddChoice(objectFind("GFX_ATTHEOFFICE__"));
     menuOne.AddChoice(objectFind("GFX_SLUMBERSUMMIT__"));
-    menuOne.AddSetting(&gameMode);
+    menuOne.AddSetting(&settings.gameMode);
     menuOne.AddChoice(objectFind("GFX_POKAL__"));
     menuOne.AddChoice(objectFind("GFX_SINGLERACE__"));
     menuOne.AddChoice(objectFind("GFX_PURSUE__"));
@@ -294,7 +294,7 @@ int menuInit()
     menuTwo.items[menuTwo.count]->objects[0]->unk01 = 0;
     menuTwo.items[menuTwo.count]->choice = 0;
     menuTwo.count++;
-    menuTwo.AddKind(&controls[0].kind);
+    menuTwo.AddKind(&settings.controls[0].kind);
     menuTwo.AddChoice(objectFind("GFX_DEORA21__"));
     menuTwo.AddChoice(objectFind("GFX_TRACKT1__"));
     menuTwo.AddChoice(objectFind("GFX_SCREAMINHAULER1__"));
@@ -302,7 +302,7 @@ int menuInit()
     menuTwo.AddChoice(objectFind("GFX_TAILDRAGGER1__"));
     menuTwo.AddChoice(objectFind("GFX_TURBOFLAME1__"));
     menuTwo.AddChoice(objectFind("GFX_WHATADRAG1__"));
-    menuTwo.AddKind(&controls[1].kind);
+    menuTwo.AddKind(&settings.controls[1].kind);
     menuTwo.AddChoice(objectFind("GFX_DEORA22__"));
     menuTwo.AddChoice(objectFind("GFX_TRACKT2__"));
     menuTwo.AddChoice(objectFind("GFX_SCREAMINHAULER2__"));
@@ -310,33 +310,33 @@ int menuInit()
     menuTwo.AddChoice(objectFind("GFX_TAILDRAGGER2__"));
     menuTwo.AddChoice(objectFind("GFX_TURBOFLAME2__"));
     menuTwo.AddChoice(objectFind("GFX_WHATADRAG2__"));
-    menuTwo.AddSetting(&world);
+    menuTwo.AddSetting(&settings.world);
     menuTwo.AddChoice(objectFind("GFX_WAVEWATCH__"));
     menuTwo.AddChoice(objectFind("GFX_ATTHEOFFICE__"));
     menuTwo.AddChoice(objectFind("GFX_SLUMBERSUMMIT__"));
-    menuTwo.AddSetting(&gameMode);
+    menuTwo.AddSetting(&settings.gameMode);
     menuTwo.AddChoice(objectFind("GFX_POKAL__"));
     menuTwo.AddChoice(objectFind("GFX_SINGLERACE__"));
     menuTwo.AddChoice(objectFind("GFX_PURSUE__"));
     menuTwo.AddSubmenu(&menuMain, objectFind("GFX_BACK__"));
 
     menuOptions.count = 0;
-    menuOptions.AddSetting(&gameLevel);
+    menuOptions.AddSetting(&settings.gameLevel);
     menuOptions.AddChoice(objectFind("GFX_EASY__"));
     menuOptions.AddChoice(objectFind("GFX_MEDIUM__"));
     menuOptions.AddChoice(objectFind("GFX_HARD__"));
-    menuOptions.AddSetting(&screenSize);
+    menuOptions.AddSetting(&settings.screenSize);
     menuOptions.AddChoice(objectFind("GFX_320__"));
     menuOptions.AddChoice(objectFind("GFX_640__"));
     menuOptions.AddChoice(objectFind("GFX_800__"));
-    menuOptions.AddSetting(&direct3d);
+    menuOptions.AddSetting(&settings.direct3d);
     menuOptions.AddChoice(objectFind("GFX_3DNO__"));
     menuOptions.AddChoice(objectFind("GFX_3DYES__"));
-    menuOptions.AddControl(&controls[0].device);
+    menuOptions.AddControl(&settings.controls[0].device);
     menuOptions.AddChoice(objectFind("GFX_KEYBOARD1__"));
     menuOptions.AddChoice(objectFind("GFX_MOUSE1__"));
     menuOptions.AddChoice(objectFind("GFX_JOYPAD1__"));
-    menuOptions.AddControl(&controls[1].device);
+    menuOptions.AddControl(&settings.controls[1].device);
     menuOptions.AddChoice(objectFind("GFX_KEYBOARD2__"));
     menuOptions.AddChoice(objectFind("GFX_MOUSE2__"));
     menuOptions.AddChoice(objectFind("GFX_JOYPAD2__"));
@@ -386,12 +386,12 @@ int menuExit()
     menu = NULL;
     itemIndex = 0;
     item = NULL;
-    if (!twoPlayers && joystickCount > 0)
+    if (!settings.twoPlayers && joystickCount > 0)
         joystickOpen(0, 0);
-    if (twoPlayers == 1) {
+    if (settings.twoPlayers == 1) {
         j = 0;
         for (i = 0; i < PLAYERS; i++) {
-            if (controls[i].device == CONTROL_MOUSE + 1)
+            if (settings.controls[i].device == CONTROL_MOUSE + 1)
                 joystickOpen(j++, i);
         }
     }
@@ -403,10 +403,10 @@ int menuExit()
     pictures.Exit();
     menuSprites.Exit();
     renderExit();
-    if (direct3d) {
+    if (settings.direct3d) {
         dd.Release();
         if (!dd.Create(true)) {
-            direct3d = 0;
+            settings.direct3d = 0;
             dd.Create(false);
         }
     }
@@ -496,27 +496,27 @@ int menuRun()
     LEVELS->Enable(1, 1);
     LEVELS->Enable(2, 1);
     if (!cheats.allDifficulties) {
-        if (levelsOpen < 2)
+        if (settings.levelsOpen < 2)
             LEVELS->Enable(2, 0);
-        if (levelsOpen < 1)
+        if (settings.levelsOpen < 1)
             LEVELS->Enable(1, 0);
     }
     HARDWARE->Enable(1, 1);
     if (!menuModes[1][1].width) {
         HARDWARE->Enable(1, 0);
-        if (direct3d == 1)
+        if (settings.direct3d == 1)
             HARDWARE->Previous();
     }
     SIZES->Enable(0, 1);
     SIZES->Enable(2, 1);
-    if (!menuModes[direct3d][0].width) {
+    if (!menuModes[settings.direct3d][0].width) {
         SIZES->Enable(0, 0);
-        if (screenSize == 0)
+        if (settings.screenSize == 0)
             SIZES->Next();
     }
-    if (!menuModes[direct3d][2].width) {
+    if (!menuModes[settings.direct3d][2].width) {
         SIZES->Enable(2, 0);
-        if (screenSize == 2)
+        if (settings.screenSize == 2)
             SIZES->Previous();
     }
     if (menu == &menuOne)
@@ -546,7 +546,7 @@ int menuRun()
     viewsUpdate();
     menuSprites.Mouse();
     if (item == menuOptions.items[1])
-        menuSprites.DrawMode(menuModes[direct3d][screenSize].width, menuModes[direct3d][screenSize].height);
+        menuSprites.DrawMode(menuModes[settings.direct3d][settings.screenSize].width, menuModes[settings.direct3d][settings.screenSize].height);
     item->Draw();
     renderFlip();
     if (dd.Lock()) {
@@ -674,7 +674,7 @@ void menuTurn(Menu *to)
                 if (menu == &menuMain) {
                     itemIndex = mainIndex;
                 } else if (prizeTaken && (menu == &menuOne || menu == &menuTwo)) {
-                    controls[0].kind = prizeKind;
+                    settings.controls[0].kind = prizeKind;
                     prizeTaken = 0;
                     itemIndex = 1;
                 } else {
@@ -751,26 +751,26 @@ int menuLeave()
             mainFunc = menuRun;
             return 1;
         }
-        if (gameMode != 0) {
+        if (settings.gameMode != 0) {
             menuTurn(&menuMain);
             mainFunc = menuRun;
             menuShown = true;
             return 1;
         }
-        if (raceWon) {
-            if (world < 2) {
-                world++;
+        if (settings.raceWon) {
+            if (settings.world < 2) {
+                settings.world++;
             } else {
-                if (levelsOpen == gameLevel && gameLevel < 2) {
-                    levelsOpen++;
-                    gameLevel = levelsOpen;
+                if (settings.levelsOpen == settings.gameLevel && settings.gameLevel < 2) {
+                    settings.levelsOpen++;
+                    settings.gameLevel = settings.levelsOpen;
                 }
                 LEVELS->Enable(0, 1);
                 LEVELS->Enable(1, 1);
                 LEVELS->Enable(2, 1);
-                if (levelsOpen < 2)
+                if (settings.levelsOpen < 2)
                     LEVELS->Enable(2, 0);
-                if (levelsOpen < 1)
+                if (settings.levelsOpen < 1)
                     LEVELS->Enable(1, 0);
                 menuTurn(&menuMain);
                 mainFunc = menuRun;
@@ -778,8 +778,8 @@ int menuLeave()
                 return 1;
             }
         } else {
-            triesLeft--;
-            if (triesLeft == 0) {
+            settings.triesLeft--;
+            if (settings.triesLeft == 0) {
                 menuTurn(&menuMain);
                 mainFunc = menuRun;
                 menuShown = true;
@@ -787,19 +787,19 @@ int menuLeave()
             }
         }
     }
-    if (twoPlayers == 0) {
-        if (world == 0)
+    if (settings.twoPlayers == 0) {
+        if (settings.world == 0)
             picture = 0;
-        else if (world == 1)
+        else if (settings.world == 1)
             picture = 2;
-        else if (world == 2)
+        else if (settings.world == 2)
             picture = 1;
-    } else if (twoPlayers == 1) {
-        if (world == 0)
+    } else if (settings.twoPlayers == 1) {
+        if (settings.world == 0)
             picture = 3;
-        else if (world == 1)
+        else if (settings.world == 1)
             picture = 5;
-        else if (world == 2)
+        else if (settings.world == 2)
             picture = 4;
     }
     if (!leaving) {
@@ -820,51 +820,51 @@ int menuLeave()
         CAMERA(leaveCamera)->unk00 = 30000;
         objectMove(leaveCamera, 0, 0, 0, MOVE_LOCAL);
         CAMERA(leaveCamera)->unk23 = 1;
-        if (twoPlayers == 1) {
-            if (controls[0].device == CONTROL_KEYBOARD)
+        if (settings.twoPlayers == 1) {
+            if (settings.controls[0].device == CONTROL_KEYBOARD)
                 leaveControls[0] = objectFind("GFX_KEYBOARD1__");
-            if (controls[0].device == CONTROL_MOUSE)
+            if (settings.controls[0].device == CONTROL_MOUSE)
                 leaveControls[0] = objectFind("GFX_MOUSE1__");
-            if (controls[0].device == CONTROL_MOUSE + 1)
+            if (settings.controls[0].device == CONTROL_MOUSE + 1)
                 leaveControls[0] = objectFind("GFX_JOYPAD1__");
-            if (controls[1].device == CONTROL_KEYBOARD)
+            if (settings.controls[1].device == CONTROL_KEYBOARD)
                 leaveControls[1] = objectFind("GFX_KEYBOARD2__");
-            if (controls[1].device == CONTROL_MOUSE)
+            if (settings.controls[1].device == CONTROL_MOUSE)
                 leaveControls[1] = objectFind("GFX_MOUSE2__");
-            if (controls[1].device == CONTROL_MOUSE + 1)
+            if (settings.controls[1].device == CONTROL_MOUSE + 1)
                 leaveControls[1] = objectFind("GFX_JOYPAD2__");
-            if (controls[0].kind == 0)
+            if (settings.controls[0].kind == 0)
                 leaveCars[0] = objectFind("GFX_DEORA21__");
-            if (controls[0].kind == 1)
+            if (settings.controls[0].kind == 1)
                 leaveCars[0] = objectFind("GFX_TRACKT1__");
-            if (controls[0].kind == 2)
+            if (settings.controls[0].kind == 2)
                 leaveCars[0] = objectFind("GFX_SCREAMINHAULER1__");
-            if (controls[0].kind == 3)
+            if (settings.controls[0].kind == 3)
                 leaveCars[0] = objectFind("GFX_SEMIFAST1__");
-            if (controls[0].kind == 4)
+            if (settings.controls[0].kind == 4)
                 leaveCars[0] = objectFind("GFX_TAILDRAGGER1__");
-            if (controls[0].kind == 5)
+            if (settings.controls[0].kind == 5)
                 leaveCars[0] = objectFind("GFX_TURBOFLAME1__");
-            if (controls[0].kind == 6)
+            if (settings.controls[0].kind == 6)
                 leaveCars[0] = objectFind("GFX_WHATADRAG1__");
-            if (controls[1].kind == 0)
+            if (settings.controls[1].kind == 0)
                 leaveCars[1] = objectFind("GFX_DEORA22__");
-            if (controls[1].kind == 1)
+            if (settings.controls[1].kind == 1)
                 leaveCars[1] = objectFind("GFX_TRACKT2__");
-            if (controls[1].kind == 2)
+            if (settings.controls[1].kind == 2)
                 leaveCars[1] = objectFind("GFX_SCREAMINHAULER2__");
-            if (controls[1].kind == 3)
+            if (settings.controls[1].kind == 3)
                 leaveCars[1] = objectFind("GFX_SEMIFAST2__");
-            if (controls[1].kind == 4)
+            if (settings.controls[1].kind == 4)
                 leaveCars[1] = objectFind("GFX_TAILDRAGGER2__");
-            if (controls[1].kind == 5)
+            if (settings.controls[1].kind == 5)
                 leaveCars[1] = objectFind("GFX_TURBOFLAME2__");
-            if (controls[1].kind == 6)
+            if (settings.controls[1].kind == 6)
                 leaveCars[1] = objectFind("GFX_WHATADRAG2__");
             for (i = 0; i < PLAYERS; i++) {
                 objectAttach(leaveControls[i], leaveObject, 0);
                 objectAttach(leaveCars[i], leaveObject, 0);
-                if (gameMode == 0) {
+                if (settings.gameMode == 0) {
                     objectMove(leaveControls[i], i ? -6000 : 6000, -3000, 12000, MOVE_LOCAL);
                     objectMove(leaveCars[i], i ? -6000 : 6000, 0, 12000, MOVE_LOCAL);
                 } else {
@@ -875,14 +875,14 @@ int menuLeave()
                 leaveCars[i]->unk01 = 1;
             }
         }
-        if (gameMode == 0) {
-            for (i = 0; i < triesLeft; i++) {
-                if (twoPlayers == 0) {
+        if (settings.gameMode == 0) {
+            for (i = 0; i < settings.triesLeft; i++) {
+                if (settings.twoPlayers == 0) {
                     objectAttach(wheels[i], leaveObject, 0);
                     objectMove(wheels[i], i * 1300 - 1300, 1000, 3000, MOVE_LOCAL);
                     wheels[i]->unk01 = 1;
                 }
-                if (twoPlayers == 1) {
+                if (settings.twoPlayers == 1) {
                     objectAttach(wheelsSplit[i], leaveObject, 0);
                     objectMove(wheelsSplit[i], i * 1300 - 1300, 1000, 3000, MOVE_LOCAL);
                     wheelsSplit[i]->unk01 = 1;
@@ -896,18 +896,18 @@ int menuLeave()
     }
     if (leaving == true) {
         pictures.FadeIn(picture);
-        if (twoPlayers == 1) {
+        if (settings.twoPlayers == 1) {
             leaveSwing += menuStep * (PI / 102400);
             objectRotate(leaveCars[0], sin(leaveSwing * 0.5) * 1820, sin(leaveSwing) * 5460 + 2730, 0, MOVE_LOCAL);
             objectRotate(leaveCars[1], sin(leaveSwing * 0.5) * 1820, sin(leaveSwing) * 5460 - 5460, 0, MOVE_LOCAL);
             objectRotate(leaveControls[0], sin(leaveSwing * 0.5) * 1820, sin(leaveSwing) * 5460 + 2730, 0, MOVE_LOCAL);
             objectRotate(leaveControls[1], sin(leaveSwing * 0.5) * 1820, sin(leaveSwing) * 5460 - 5460, 0, MOVE_LOCAL);
         }
-        if (gameMode == 0) {
-            for (i = 0; i < triesLeft; i++) {
-                if (twoPlayers == 0)
+        if (settings.gameMode == 0) {
+            for (i = 0; i < settings.triesLeft; i++) {
+                if (settings.twoPlayers == 0)
                     objectRotate(wheels[i], 0, 183, 0, MOVE_BY);
-                if (twoPlayers == 1)
+                if (settings.twoPlayers == 1)
                     objectRotate(wheelsSplit[i], 0, 183, 0, MOVE_BY);
             }
         }
@@ -921,7 +921,7 @@ int menuLeave()
         if (PRESSED(DIK_SPACE) || mouseLeft == 1 && mouseLeftBefore == 0 || PRESSED(DIK_RETURN) ||
             timeGetTime() - leaveTime > 5000 || PRESSED(DIK_ESCAPE) || PRESSED(DIK_NUMPADENTER)) {
             leaving = false;
-            if (twoPlayers == 1) {
+            if (settings.twoPlayers == 1) {
                 for (i = 0; i < PLAYERS; i++) {
                     objectAttach(leaveControls[i], treeWorld, 0);
                     objectAttach(leaveCars[i], treeWorld, 0);
@@ -937,7 +937,7 @@ int menuLeave()
         if (mouseLeft == 1 && mouseLeftBefore == 0 || PRESSED(DIK_SPACE) || PRESSED(DIK_RETURN) || PRESSED(DIK_NUMPADENTER) ||
             timeGetTime() - leaveTime > 5000) {
             menuExit();
-            raceWon = 0;
+            settings.raceWon = 0;
             raceDone = true;
             mainFunc = gameInit;
         } else if (PRESSED(DIK_ESCAPE)) {

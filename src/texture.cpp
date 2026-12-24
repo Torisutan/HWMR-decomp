@@ -4,6 +4,7 @@
 #include "dd.h"
 #include "drawtri.h"
 #include "render.h"
+#include "settings.h"
 #include "texture.h"
 extern "C" {
 #include "file.h"
@@ -11,7 +12,6 @@ extern "C" {
 #include "mem.h"
 }
 
-extern int direct3d;
 extern "C" void logPrint(char *title, char *text);
 
 // GLOBAL: HOTWHEELS 0x0045f138
@@ -186,7 +186,7 @@ int screenModeSet(ScreenMode *mode)
         if (!dd.SetMode(screenMode->w, screenMode->h, screenMode->bpp) && dd.hardware) {
             /* fall back to the software renderer */
             dd.Release();
-            direct3d = 0;
+            settings.direct3d = 0;
             dd.Create(false);
             return screenModeSet(screenModeGet(mode, mode->size, mode->hardware, mode->unk06));
         }

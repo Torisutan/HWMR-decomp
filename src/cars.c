@@ -225,10 +225,10 @@ int wheelMove0(Car *car)
     Vec3 turning, arm, turned, speed, along, side, pos;
     Vec3 vert;                              /* first the part of the speed along the normal */
     short angle = car->model->coord->angleX;
-    int x = icos(angle) >> 2;               /* x, y and z are used again for the normal */
-    int y = isin(angle) >> 2;
-    int z;
-    int length;
+    int cosX = icos(angle) >> 2;
+    int sinX = isin(angle) >> 2;
+    int nx, ny, nz, z;
+    int towards, length;
     PhysicsPoly *poly;
     BodyGround *ground;
     Force push;
@@ -246,19 +246,19 @@ int wheelMove0(Car *car)
         turned.vx = (turning.vy * arm.vz - turning.vz * arm.vy) >> 12;
         turned.vy = (turning.vz * arm.vx - turning.vx * arm.vz) >> 12;
         turned.vz = (turning.vx * arm.vy - turning.vy * arm.vx) >> 12;
-        z = (turned.vz * x - turned.vy * y) >> 12;
-        turned.vy = (turned.vz * y + turned.vy * x) >> 12;
+        z = (turned.vz * cosX - turned.vy * sinX) >> 12;
+        turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
         turned.vz = z;
         speed.vx = state->step.vx + turned.vx;
         speed.vy = state->step.vy + turned.vy;
         speed.vz = state->step.vz + turned.vz;
-        length = abs(ground->polys[0]->normal.vx * speed.vx
+        towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
-        length = (length * 2500) >> 12;
-        vert.vx = (ground->polys[0]->normal.vx * length) >> 12;
-        vert.vy = (ground->polys[0]->normal.vy * length) >> 12;
-        vert.vz = (ground->polys[0]->normal.vz * length) >> 12;
+        towards = (towards * 2500) >> 12;
+        vert.vx = (ground->polys[0]->normal.vx * towards) >> 12;
+        vert.vy = (ground->polys[0]->normal.vy * towards) >> 12;
+        vert.vz = (ground->polys[0]->normal.vz * towards) >> 12;
         z = (state->unkf4[2].vx * vert.vx
             + state->unkf4[2].vy * vert.vy + state->unkf4[2].vz * vert.vz) >> 12;
         along.vx = (state->unkf4[2].vx * z) >> 12;
@@ -273,9 +273,9 @@ int wheelMove0(Car *car)
             wheel->state.unk12c = 0;
         }
         poly = ground->polys[0];
-        x = poly->normal.vx;
-        y = poly->normal.vy;
-        z = poly->normal.vz;
+        nx = poly->normal.vx;
+        ny = poly->normal.vy;
+        nz = poly->normal.vz;
         vert.vx = physicsVerts[poly->verts[0]].x;
         vert.vy = physicsVerts[poly->verts[0]].y;
         vert.vz = physicsVerts[poly->verts[0]].z;
@@ -283,10 +283,10 @@ int wheelMove0(Car *car)
         pos.vx = ((state->unkf4[2].vx * length) >> 12) + car->wheelPoints[0]->coord->pos.vx;
         pos.vy = ((state->unkf4[2].vy * length) >> 12) + car->wheelPoints[0]->coord->pos.vy;
         pos.vz = ((state->unkf4[2].vz * length) >> 12) + car->wheelPoints[0]->coord->pos.vz;
-        length = abs((pos.vx - vert.vx) * x + (pos.vy - vert.vy) * y + (pos.vz - vert.vz) * z) >> 12;
-        state->unk24.vx = (x * length) >> 12;
-        state->unk24.vy = (y * length) >> 12;
-        state->unk24.vz = (z * length) >> 12;
+        length = abs((pos.vx - vert.vx) * nx + (pos.vy - vert.vy) * ny + (pos.vz - vert.vz) * nz) >> 12;
+        state->unk24.vx = (nx * length) >> 12;
+        state->unk24.vy = (ny * length) >> 12;
+        state->unk24.vz = (nz * length) >> 12;
         length = squareRootInt(side.vx * side.vx + side.vy * side.vy + side.vz * side.vz);
         if (length) {
             push.dir.vx = side.vx / length;
@@ -362,10 +362,10 @@ int wheelMove1(Car *car)
     Vec3 turning, arm, turned, speed, along, side, pos;
     Vec3 vert;                              /* first the part of the speed along the normal */
     short angle = car->model->coord->angleX;
-    int x = icos(angle) >> 2;               /* x, y and z are used again for the normal */
-    int y = isin(angle) >> 2;
-    int z;
-    int length;
+    int cosX = icos(angle) >> 2;
+    int sinX = isin(angle) >> 2;
+    int nx, ny, nz, z;
+    int towards, length;
     PhysicsPoly *poly;
     BodyGround *ground;
     Force push;
@@ -383,19 +383,19 @@ int wheelMove1(Car *car)
         turned.vx = (turning.vy * arm.vz - turning.vz * arm.vy) >> 12;
         turned.vy = (turning.vz * arm.vx - turning.vx * arm.vz) >> 12;
         turned.vz = (turning.vx * arm.vy - turning.vy * arm.vx) >> 12;
-        z = (turned.vz * x - turned.vy * y) >> 12;
-        turned.vy = (turned.vz * y + turned.vy * x) >> 12;
+        z = (turned.vz * cosX - turned.vy * sinX) >> 12;
+        turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
         turned.vz = z;
         speed.vx = state->step.vx + turned.vx;
         speed.vy = state->step.vy + turned.vy;
         speed.vz = state->step.vz + turned.vz;
-        length = abs(ground->polys[0]->normal.vx * speed.vx
+        towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
-        length = (length * 2500) >> 12;
-        vert.vx = (ground->polys[0]->normal.vx * length) >> 12;
-        vert.vy = (ground->polys[0]->normal.vy * length) >> 12;
-        vert.vz = (ground->polys[0]->normal.vz * length) >> 12;
+        towards = (towards * 2500) >> 12;
+        vert.vx = (ground->polys[0]->normal.vx * towards) >> 12;
+        vert.vy = (ground->polys[0]->normal.vy * towards) >> 12;
+        vert.vz = (ground->polys[0]->normal.vz * towards) >> 12;
         z = (state->unkf4[2].vx * vert.vx
             + state->unkf4[2].vy * vert.vy + state->unkf4[2].vz * vert.vz) >> 12;
         along.vx = (state->unkf4[2].vx * z) >> 12;
@@ -410,9 +410,9 @@ int wheelMove1(Car *car)
             wheel->state.unk12c = 0;
         }
         poly = ground->polys[0];
-        x = poly->normal.vx;
-        y = poly->normal.vy;
-        z = poly->normal.vz;
+        nx = poly->normal.vx;
+        ny = poly->normal.vy;
+        nz = poly->normal.vz;
         vert.vx = physicsVerts[poly->verts[0]].x;
         vert.vy = physicsVerts[poly->verts[0]].y;
         vert.vz = physicsVerts[poly->verts[0]].z;
@@ -420,10 +420,10 @@ int wheelMove1(Car *car)
         pos.vx = ((state->unkf4[2].vx * length) >> 12) + car->wheelPoints[1]->coord->pos.vx;
         pos.vy = ((state->unkf4[2].vy * length) >> 12) + car->wheelPoints[1]->coord->pos.vy;
         pos.vz = ((state->unkf4[2].vz * length) >> 12) + car->wheelPoints[1]->coord->pos.vz;
-        length = abs((pos.vx - vert.vx) * x + (pos.vy - vert.vy) * y + (pos.vz - vert.vz) * z) >> 12;
-        state->unk24.vx = (x * length) >> 12;
-        state->unk24.vy = (y * length) >> 12;
-        state->unk24.vz = (z * length) >> 12;
+        length = abs((pos.vx - vert.vx) * nx + (pos.vy - vert.vy) * ny + (pos.vz - vert.vz) * nz) >> 12;
+        state->unk24.vx = (nx * length) >> 12;
+        state->unk24.vy = (ny * length) >> 12;
+        state->unk24.vz = (nz * length) >> 12;
         length = squareRootInt(side.vx * side.vx + side.vy * side.vy + side.vz * side.vz);
         if (length) {
             push.dir.vx = side.vx / length;
@@ -499,10 +499,10 @@ int wheelMove2(Car *car)
     Vec3 turning, arm, turned, speed, along, side, pos;
     Vec3 vert;                              /* first the part of the speed along the normal */
     short angle = car->model->coord->angleX;
-    int x = icos(angle) >> 2;               /* x, y and z are used again for the normal */
-    int y = isin(angle) >> 2;
-    int z;
-    int length;
+    int cosX = icos(angle) >> 2;
+    int sinX = isin(angle) >> 2;
+    int nx, ny, nz, z;
+    int towards, length;
     PhysicsPoly *poly;
     BodyGround *ground;
     Force push;
@@ -520,19 +520,19 @@ int wheelMove2(Car *car)
         turned.vx = (turning.vy * arm.vz - turning.vz * arm.vy) >> 12;
         turned.vy = (turning.vz * arm.vx - turning.vx * arm.vz) >> 12;
         turned.vz = (turning.vx * arm.vy - turning.vy * arm.vx) >> 12;
-        z = (turned.vz * x - turned.vy * y) >> 12;
-        turned.vy = (turned.vz * y + turned.vy * x) >> 12;
+        z = (turned.vz * cosX - turned.vy * sinX) >> 12;
+        turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
         turned.vz = z;
         speed.vx = state->step.vx + turned.vx;
         speed.vy = state->step.vy + turned.vy;
         speed.vz = state->step.vz + turned.vz;
-        length = abs(ground->polys[0]->normal.vx * speed.vx
+        towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
-        length = (length * 2500) >> 12;
-        vert.vx = (ground->polys[0]->normal.vx * length) >> 12;
-        vert.vy = (ground->polys[0]->normal.vy * length) >> 12;
-        vert.vz = (ground->polys[0]->normal.vz * length) >> 12;
+        towards = (towards * 2500) >> 12;
+        vert.vx = (ground->polys[0]->normal.vx * towards) >> 12;
+        vert.vy = (ground->polys[0]->normal.vy * towards) >> 12;
+        vert.vz = (ground->polys[0]->normal.vz * towards) >> 12;
         z = (state->unkf4[2].vx * vert.vx
             + state->unkf4[2].vy * vert.vy + state->unkf4[2].vz * vert.vz) >> 12;
         along.vx = (state->unkf4[2].vx * z) >> 12;
@@ -547,9 +547,9 @@ int wheelMove2(Car *car)
             wheel->state.unk12c = 0;
         }
         poly = ground->polys[0];
-        x = poly->normal.vx;
-        y = poly->normal.vy;
-        z = poly->normal.vz;
+        nx = poly->normal.vx;
+        ny = poly->normal.vy;
+        nz = poly->normal.vz;
         vert.vx = physicsVerts[poly->verts[0]].x;
         vert.vy = physicsVerts[poly->verts[0]].y;
         vert.vz = physicsVerts[poly->verts[0]].z;
@@ -557,10 +557,10 @@ int wheelMove2(Car *car)
         pos.vx = ((state->unkf4[2].vx * length) >> 12) + car->wheelPoints[2]->coord->pos.vx;
         pos.vy = ((state->unkf4[2].vy * length) >> 12) + car->wheelPoints[2]->coord->pos.vy;
         pos.vz = ((state->unkf4[2].vz * length) >> 12) + car->wheelPoints[2]->coord->pos.vz;
-        length = abs((pos.vx - vert.vx) * x + (pos.vy - vert.vy) * y + (pos.vz - vert.vz) * z) >> 12;
-        state->unk24.vx = (x * length) >> 12;
-        state->unk24.vy = (y * length) >> 12;
-        state->unk24.vz = (z * length) >> 12;
+        length = abs((pos.vx - vert.vx) * nx + (pos.vy - vert.vy) * ny + (pos.vz - vert.vz) * nz) >> 12;
+        state->unk24.vx = (nx * length) >> 12;
+        state->unk24.vy = (ny * length) >> 12;
+        state->unk24.vz = (nz * length) >> 12;
         length = squareRootInt(side.vx * side.vx + side.vy * side.vy + side.vz * side.vz);
         if (length) {
             push.dir.vx = side.vx / length;
@@ -636,10 +636,10 @@ int wheelMove3(Car *car)
     Vec3 turning, arm, turned, speed, along, side, pos;
     Vec3 vert;                              /* first the part of the speed along the normal */
     short angle = car->model->coord->angleX;
-    int x = icos(angle) >> 2;               /* x, y and z are used again for the normal */
-    int y = isin(angle) >> 2;
-    int z;
-    int length;
+    int cosX = icos(angle) >> 2;
+    int sinX = isin(angle) >> 2;
+    int nx, ny, nz, z;
+    int towards, length;
     PhysicsPoly *poly;
     BodyGround *ground;
     Force push;
@@ -657,19 +657,19 @@ int wheelMove3(Car *car)
         turned.vx = (turning.vy * arm.vz - turning.vz * arm.vy) >> 12;
         turned.vy = (turning.vz * arm.vx - turning.vx * arm.vz) >> 12;
         turned.vz = (turning.vx * arm.vy - turning.vy * arm.vx) >> 12;
-        z = (turned.vz * x - turned.vy * y) >> 12;
-        turned.vy = (turned.vz * y + turned.vy * x) >> 12;
+        z = (turned.vz * cosX - turned.vy * sinX) >> 12;
+        turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
         turned.vz = z;
         speed.vx = state->step.vx + turned.vx;
         speed.vy = state->step.vy + turned.vy;
         speed.vz = state->step.vz + turned.vz;
-        length = abs(ground->polys[0]->normal.vx * speed.vx
+        towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
-        length = (length * 2500) >> 12;
-        vert.vx = (ground->polys[0]->normal.vx * length) >> 12;
-        vert.vy = (ground->polys[0]->normal.vy * length) >> 12;
-        vert.vz = (ground->polys[0]->normal.vz * length) >> 12;
+        towards = (towards * 2500) >> 12;
+        vert.vx = (ground->polys[0]->normal.vx * towards) >> 12;
+        vert.vy = (ground->polys[0]->normal.vy * towards) >> 12;
+        vert.vz = (ground->polys[0]->normal.vz * towards) >> 12;
         z = (state->unkf4[2].vx * vert.vx
             + state->unkf4[2].vy * vert.vy + state->unkf4[2].vz * vert.vz) >> 12;
         along.vx = (state->unkf4[2].vx * z) >> 12;
@@ -684,9 +684,9 @@ int wheelMove3(Car *car)
             wheel->state.unk12c = 0;
         }
         poly = ground->polys[0];
-        x = poly->normal.vx;
-        y = poly->normal.vy;
-        z = poly->normal.vz;
+        nx = poly->normal.vx;
+        ny = poly->normal.vy;
+        nz = poly->normal.vz;
         vert.vx = physicsVerts[poly->verts[0]].x;
         vert.vy = physicsVerts[poly->verts[0]].y;
         vert.vz = physicsVerts[poly->verts[0]].z;
@@ -694,10 +694,10 @@ int wheelMove3(Car *car)
         pos.vx = ((state->unkf4[2].vx * length) >> 12) + car->wheelPoints[3]->coord->pos.vx;
         pos.vy = ((state->unkf4[2].vy * length) >> 12) + car->wheelPoints[3]->coord->pos.vy;
         pos.vz = ((state->unkf4[2].vz * length) >> 12) + car->wheelPoints[3]->coord->pos.vz;
-        length = abs((pos.vx - vert.vx) * x + (pos.vy - vert.vy) * y + (pos.vz - vert.vz) * z) >> 12;
-        state->unk24.vx = (x * length) >> 12;
-        state->unk24.vy = (y * length) >> 12;
-        state->unk24.vz = (z * length) >> 12;
+        length = abs((pos.vx - vert.vx) * nx + (pos.vy - vert.vy) * ny + (pos.vz - vert.vz) * nz) >> 12;
+        state->unk24.vx = (nx * length) >> 12;
+        state->unk24.vy = (ny * length) >> 12;
+        state->unk24.vz = (nz * length) >> 12;
         length = squareRootInt(side.vx * side.vx + side.vy * side.vy + side.vz * side.vz);
         if (length) {
             push.dir.vx = side.vx / length;

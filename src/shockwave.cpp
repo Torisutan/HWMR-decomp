@@ -187,7 +187,7 @@ void ScreenEffect::Draw(Object *camera)
         screen[view].vy = xy.vy;
         screen[view].vz = z;
     }
-    size = screenSize == 0 ? 2 : (screenSize == 1 ? 4 : 5);
+    size = settings.screenSize == 0 ? 2 : (settings.screenSize == 1 ? 4 : 5);
     fits = (float)dd.width / size == 160.0f && (float)dd.height / size == 120.0f;
     if (!dd.hardware && !camera && fits)
         Bend(dd.pixels, dd.temporaryPixels, size, dd.pitch, dd.temporaryPitch);
@@ -213,7 +213,7 @@ void ScreenEffect::DrawSquare(Object *camera)
     p->code = 0x2c;
     SetSemiTrans(p, 1);
     p->tpage = tpage | 0x20;
-    size = screenSize == 0 ? 2 : (screenSize == 1 ? 4 : 5);
+    size = settings.screenSize == 0 ? 2 : (settings.screenSize == 1 ? 4 : 5);
     r = (int)((float)time[view] * (size * 300) * 0.000005f);
     p->x2 = screen[view].vx - r;
     p->y2 = screen[view].vy - r;
@@ -343,18 +343,20 @@ void ScreenEffect::Stamp(int wave)
     float scale = time[wave] * 0.00001f;
     int w, h;
     int step;
-    int *dst = heights[wave][second[wave] != 0];
-    int *src = stamp;
+    int *dst, *src;
     int *row;
-    unsigned int v = 0;
+    unsigned int v;
     int u;
     int x, y;
     int i, j;
     int skip;
 
     w = (int)(scale * 256.0f);
-    h = w;
+    h = (int)(scale * 256.0f);
     step = (int)(65536.0f / scale);
+    dst = heights[wave][second[wave] != 0];
+    v = 0;
+    src = stamp;
     x = 80 - (w >> 1);
     y = 90 - (h >> 1);
     if (x < 0) {

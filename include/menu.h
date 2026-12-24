@@ -3,8 +3,9 @@
 #ifndef MENU_H
 #define MENU_H
 
+#include "settings.h"
+
 #define CHOICES 10          /* objects of an item */
-#define KINDS 7             /* of cars */
 #define MENU_PLACES 6
 
 class Menu;
@@ -144,11 +145,6 @@ typedef struct {
     int width, height;              /* 0 = there is no such mode */
 } MenuMode;
 
-typedef struct {
-    int buttons[4];                 /* 0 3 1 2, never read so far */
-    int used;                       /* 10 */
-} JoystickSettings;
-
 extern Menu menuMain, menuOne, menuTwo, menuOptions;
 extern Menu *menu;                  /* the one that is shown */
 extern short itemIndex;             /* of the item in front */
@@ -157,13 +153,6 @@ extern Object *menuCamera;
 extern MenuSprites menuSprites;
 extern short kindOrder[KINDS];      /* kinds of cars, those that can be chosen first */
 extern bool kindLocked;             /* the car in front can not be chosen yet */
-
-/* Settings, kept in a file. */
-extern int direct3d;
-extern "C" int gameLevel;               /* 0 to 2 */
-extern int kindsUnlocked[KINDS];
-extern short levelsOpen;            /* the highest level that can be chosen */
-extern short triesLeft;             /* in a championship; shown as wheels */
 
 int menuInit();
 int menuExit();

@@ -101,12 +101,13 @@ void MenuSprites::DrawMode(int width, int height)
 {
     int x = 504;
     int digit;
+    char step = 11;             /* from one digit to the next, on the screen and in the texture */
 
     while (height) {
         digit = height % 10;
         height /= 10;
-        hudDraw(menuCamera, texture, digit * 11 + 97, 239, digit * 11 + 107, 251, x, 337, 1);
-        x -= 11;
+        hudDraw(menuCamera, texture, digit * step + 97, 239, digit * step + 97 + step - 1, 251, x, 337, 1);
+        x -= step;
     }
     x--;
     hudDraw(menuCamera, texture, 207, 239, 218, 251, x, 337, 1);
@@ -114,8 +115,8 @@ void MenuSprites::DrawMode(int width, int height)
     while (width) {
         digit = width % 10;
         width /= 10;
-        hudDraw(menuCamera, texture, digit * 11 + 97, 239, digit * 11 + 107, 251, x, 337, 1);
-        x -= 11;
+        hudDraw(menuCamera, texture, digit * step + 97, 239, digit * step + 97 + step - 1, 251, x, 337, 1);
+        x -= step;
     }
 }
 

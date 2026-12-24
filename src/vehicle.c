@@ -8,8 +8,8 @@
 #include "object.h"
 #include "trig.h"
 #include "input.h"
+#include "settings.h"
 
-#define KINDS 7
 #define CORNER(object) (object)->coord->local
 #define BODY(object) ((Body *)(object)->type)
 
@@ -19,9 +19,6 @@ typedef struct {
     short high;
 } KindSounds;
 
-extern int world;
-extern int twoPlayers;
-extern int gameLevel;           /* how hard the computer drives: 0 to 2 */
 extern Object *startObject;
 extern Object *treeWorld;
 extern Gate *firstGate;
@@ -167,7 +164,7 @@ int carsInit(void)
         carKinds[i].slideZ = slideValues[i][2];
         carKinds[i].unk00 = values00[i];
     }
-    treeLoad(vehicleFiles[world]);
+    treeLoad(vehicleFiles[settings.world]);
     physicHeap = memHeapCreate("PHYSIC");
     shadowHeap = memHeapCreate("SHADOW");
     light.vx = 10000;
@@ -186,10 +183,10 @@ int carsInit(void)
         used[i] = 0;
     used[i] = 1;
     for (i = 0; i < carCount; i++) {
-        if (twoPlayers == 0) {
+        if (settings.twoPlayers == 0) {
             if (i == 0) {
                 cars[0].computer = 0;
-                cars[0].kind = controls[0].kind;
+                cars[0].kind = settings.controls[0].kind;
             } else {
                 kind = KINDS;
                 while (used[kind])
@@ -202,7 +199,7 @@ int carsInit(void)
         } else {
             if (i <= 1) {
                 cars[i].computer = 0;
-                cars[i].kind = controls[i].kind;
+                cars[i].kind = settings.controls[i].kind;
             } else {
                 kind = KINDS;
                 while (used[kind])
@@ -388,11 +385,11 @@ int carsInit(void)
             frontGrips[cars[i].kind] *= 2.0;
             backGrips[cars[i].kind] *= 2.0;
             motorPushes[cars[i].kind] *= 2.0;
-            topSpeeds[cars[i].kind] *= computerFactors[gameLevel];
-            extraPushes[cars[i].kind] *= computerFactors[gameLevel];
+            topSpeeds[cars[i].kind] *= computerFactors[settings.gameLevel];
+            extraPushes[cars[i].kind] *= computerFactors[settings.gameLevel];
         } else {
-            topSpeeds[cars[i].kind] *= playerFactors[gameLevel];
-            extraPushes[cars[i].kind] *= playerFactors[gameLevel];
+            topSpeeds[cars[i].kind] *= playerFactors[settings.gameLevel];
+            extraPushes[cars[i].kind] *= playerFactors[settings.gameLevel];
         }
     }
     return 1;

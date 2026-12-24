@@ -215,8 +215,8 @@ void raceHud(Object *camera, CameraCall *call, char event)
     Car *car;
     char text[12];
     short x0, x1, y1;
-    short sign, step, left, result, prize;
-    int i, lap, state, x, y, w, shakeX, shakeY, place;
+    short sign, step, left, result;
+    int i, lap, state, x, y, w, shakeX, shakeY, place, prize;
 
     x0 = CAMERA(camera)->x0;
     x1 = CAMERA(camera)->x1;
@@ -228,8 +228,8 @@ void raceHud(Object *camera, CameraCall *call, char event)
             timeTexts[car->index] = textCreate(0x40, fontSmall, (Coord *)camera);
         else
             timeTexts[car->index] = textCreate(0x40, fontLarge, (Coord *)camera);
-        memset(placeWanted, 0, sizeof(placeWanted));
         memset(placeY, 0, sizeof(placeY));
+        memset(placeWanted, 0, sizeof(placeWanted));
         signShown[0] = signShown[1] = -1;
         lapTime[0] = lapTime[1] = 0;
         break;
@@ -302,7 +302,7 @@ void raceHud(Object *camera, CameraCall *call, char event)
         for (i = 0; i < carCount; i++) {
             shakeX = 0;
             shakeY = 0;
-            if (gameMode == 2 && cars[i].place == carCount - 1) {
+            if (settings.gameMode == 2 && cars[i].place == carCount - 1) {
                 shakeX = rand() % 4 * screenMode->w / 320;
                 shakeY = rand() % 4 * screenMode->w / 320;
                 shakeX += -(shakeX / 2);
@@ -316,7 +316,7 @@ void raceHud(Object *camera, CameraCall *call, char event)
         hudDraw(camera, hudTexture, PART(markParts[hudLayout]), x0 + 2, placeY[car->index] + 7, 1);
 
         result = hiddenStars.Count();
-        prize = prizeKinds[world];
+        prize = prizeKinds[settings.world];
         if (result != resultShown)
             resultTime = 2000000000;
         resultShown = result;
@@ -330,7 +330,7 @@ void raceHud(Object *camera, CameraCall *call, char event)
             y = placeFrames[hudLayout][prize].v0 - placeFrames[hudLayout][prize].v1 - gaugeParts[hudLayout].v1 + gaugeParts[hudLayout].v0 + y1 - 7;
             if (resultTime % 0xa000 < 0x5000) {
                 if (result == 1 || result == 2)
-                    hudDraw(camera, hudTexture, PART(resultParts[hudLayout][world][result - 1]), x, resultDown[hudLayout] + y, 1);
+                    hudDraw(camera, hudTexture, PART(resultParts[hudLayout][settings.world][result - 1]), x, resultDown[hudLayout] + y, 1);
                 if (result == 3)
                     hudDraw(camera, hudTexture, PART(placeParts[hudLayout][prize]), x, y, 1);
             }
@@ -395,7 +395,7 @@ void playerMark(Object *camera, CameraCall *call, char event)
     case CALL_RUN:
         car = (Car *)call->data;
         c = CAMERA(camera);
-        n = twoPlayers == 1 ? car->index + 1 : 0;
+        n = settings.twoPlayers == 1 ? car->index + 1 : 0;
         viewSet(c, camera->coord);
         placeSet(car->unk1ac->coord, camera->coord);
         gteV0.vx = 0;
@@ -509,11 +509,11 @@ void timesShow(Object *camera, CameraCall *call, char event)
             cameraShow(timeCameras[i], 1);
             CAMERA(timeCameras[i])->unk00 = 18000;
             CAMERA(timeCameras[i])->unk23 = 1;
-            if (screenSize == 0)
+            if (settings.screenSize == 0)
                 CAMERA(timeCameras[i])->unk04 = 5000;
-            else if (screenSize == 1)
+            else if (settings.screenSize == 1)
                 CAMERA(timeCameras[i])->unk04 = 10000;
-            else if (screenSize == 2)
+            else if (settings.screenSize == 2)
                 CAMERA(timeCameras[i])->unk04 = 12500;
             objectMove(timeCameras[i], i * 2000, -1000, -2000, MOVE_LOCAL);
             objectRotate(timeCameras[i], -30 * DEGREE, 0, 0, MOVE_LOCAL);
@@ -555,8 +555,8 @@ void timesShow(Object *camera, CameraCall *call, char event)
         }
         for (i = 0; i < count; i++) {
             if (!cars[list[i]].computer) {
-                if (records.Place(0, gameLevel, world, cars[list[i]].time / 1638))
-                    records.Add(0, gameLevel, world, cars[list[i]].time / 1638, cars[list[i]].kind);
+                if (records.Place(0, settings.gameLevel, settings.world, cars[list[i]].time / 1638))
+                    records.Add(0, settings.gameLevel, settings.world, cars[list[i]].time / 1638, cars[list[i]].kind);
             }
         }
         for (i = 0; i < count; i++) {
@@ -581,12 +581,12 @@ void timesShow(Object *camera, CameraCall *call, char event)
         }
         hudDraw(camera, hudTexture, PART(titleParts[hudLayout]),
                 (CAMERA(camera)->x1 - CAMERA(camera)->x0) / 2 - (titleParts[hudLayout].u1 - titleParts[hudLayout].u0) / 2, CAMERA(camera)->x1 / 160 * 3, 1);
-        if (twoPlayers == 0 && cars[0].finalPlace == 0 || twoPlayers == 1 && (cars[0].finalPlace == 0 || cars[1].finalPlace == 0))
-            raceWon = 1;
+        if (settings.twoPlayers == 0 && cars[0].finalPlace == 0 || settings.twoPlayers == 1 && (cars[0].finalPlace == 0 || cars[1].finalPlace == 0))
+            settings.raceWon = 1;
         break;
     case CALL_REMOVE:
-        if (twoPlayers == 0 && cars[0].finalPlace == 0 || twoPlayers == 1 && (cars[0].finalPlace == 0 || cars[1].finalPlace == 0))
-            raceWon = 1;
+        if (settings.twoPlayers == 0 && cars[0].finalPlace == 0 || settings.twoPlayers == 1 && (cars[0].finalPlace == 0 || cars[1].finalPlace == 0))
+            settings.raceWon = 1;
         for (i = 0; i < ROWS; i++) {
             if (timeModels[i])
                 objectDelete(timeModels[i], 0);
@@ -619,11 +619,11 @@ void placesShow(Object *camera, CameraCall *call, char event)
             cameraShow(placeCameras[i], 1);
             CAMERA(placeCameras[i])->unk00 = 18000;
             CAMERA(placeCameras[i])->unk23 = 1;
-            if (screenSize == 0)
+            if (settings.screenSize == 0)
                 CAMERA(placeCameras[i])->unk04 = 5000;
-            else if (screenSize == 1)
+            else if (settings.screenSize == 1)
                 CAMERA(placeCameras[i])->unk04 = 10000;
-            else if (screenSize == 2)
+            else if (settings.screenSize == 2)
                 CAMERA(placeCameras[i])->unk04 = 12500;
             objectMove(placeCameras[i], i * 2000, -1000, -2000, MOVE_LOCAL);
             objectRotate(placeCameras[i], -30 * DEGREE, 0, 0, MOVE_LOCAL);
@@ -693,11 +693,11 @@ void placesShow(Object *camera, CameraCall *call, char event)
         hudDraw(camera, hudTexture, PART(titleParts[hudLayout]),
                 (CAMERA(camera)->x1 - CAMERA(camera)->x0) / 2 - (titleParts[hudLayout].u1 - titleParts[hudLayout].u0) / 2, CAMERA(camera)->x1 / 160 * 3, 1);
         if (cars[0].finalPlace == 0)
-            raceWon = 1;
+            settings.raceWon = 1;
         break;
     case CALL_REMOVE:
         if (cars[0].finalPlace == 0)
-            raceWon = 1;
+            settings.raceWon = 1;
         for (i = 0; i < ROWS; i++) {
             if (placeModels[i])
                 objectDelete(placeModels[i], 0);
@@ -732,11 +732,11 @@ void bestShow(Object *camera, CameraCall *call, char event)
             cameraShow(bestCameras[i], 1);
             CAMERA(bestCameras[i])->unk00 = 18000;
             CAMERA(bestCameras[i])->unk23 = 1;
-            if (screenSize == 0)
+            if (settings.screenSize == 0)
                 CAMERA(bestCameras[i])->unk04 = 5000;
-            else if (screenSize == 1)
+            else if (settings.screenSize == 1)
                 CAMERA(bestCameras[i])->unk04 = 10000;
-            else if (screenSize == 2)
+            else if (settings.screenSize == 2)
                 CAMERA(bestCameras[i])->unk04 = 12500;
             objectMove(bestCameras[i], i * 2000, -1000, -2000, MOVE_LOCAL);
             objectRotate(bestCameras[i], -30 * DEGREE, 0, 0, MOVE_LOCAL);
@@ -748,7 +748,7 @@ void bestShow(Object *camera, CameraCall *call, char event)
             CAMERA(bestCameras[i])->y1 = rowBottom;
         }
         for (i = 0; i < BEST; i++) {
-            records.Get(0, gameLevel, world, &time, &kind, i);
+            records.Get(0, settings.gameLevel, settings.world, &time, &kind, i);
             bestModels[i] = objectCopy(carModels[kind]);
             bestModels[i]->unk01 = 1;
             objectAttach(bestModels[i], endTarget, 0);
@@ -799,21 +799,21 @@ void prizeShow(Object *camera, CameraCall *call, char event)
         cameraShow(prizeCamera, 1);
         CAMERA(prizeCamera)->unk00 = 18000;
         CAMERA(prizeCamera)->unk23 = 1;
-        if (screenSize == 0)
+        if (settings.screenSize == 0)
             CAMERA(prizeCamera)->unk04 = 5000;
-        else if (screenSize == 1)
+        else if (settings.screenSize == 1)
             CAMERA(prizeCamera)->unk04 = 10000;
-        else if (screenSize == 2)
+        else if (settings.screenSize == 2)
             CAMERA(prizeCamera)->unk04 = 12500;
         prizeModel = 0;
         prizeModel2 = 0;
-        if (raceWon == 1 && gameMode == 0 && world == 1) {
-            if (gameLevel == 0 && prizeLocked(0)) {
+        if (settings.raceWon == 1 && settings.gameMode == 0 && settings.world == 1) {
+            if (settings.gameLevel == 0 && prizeLocked(0)) {
                 prizeUnlock(0);
                 prizeModel = objectCopy(carModels[0]);
                 prizeKind = 0;
             }
-            if (gameLevel == 1 && prizeLocked(5)) {
+            if (settings.gameLevel == 1 && prizeLocked(5)) {
                 prizeUnlock(5);
                 prizeModel = objectCopy(carModels[5]);
                 prizeKind = 5;
@@ -821,10 +821,10 @@ void prizeShow(Object *camera, CameraCall *call, char event)
         }
         if (hiddenStars.Count() == 3) {
             if (!prizeModel) {
-                prizeModel = objectCopy(carModels[prizeKinds[world]]);
-                prizeKind = prizeKinds[world];
+                prizeModel = objectCopy(carModels[prizeKinds[settings.world]]);
+                prizeKind = prizeKinds[settings.world];
             } else {
-                prizeModel2 = objectCopy(carModels[prizeKinds[world]]);
+                prizeModel2 = objectCopy(carModels[prizeKinds[settings.world]]);
             }
         }
         prizeModel->unk01 = 1;
@@ -1416,11 +1416,11 @@ int raceInit(void)
 
     raceStage = 0;
     raceFunc = raceRun;
-    if (gameLevel < 3)
-        lapCount = gameLevel + 3;
-    if (gameMode == 2)
+    if (settings.gameLevel < 3)
+        lapCount = settings.gameLevel + 3;
+    if (settings.gameMode == 2)
         lapCount = 3;
-    if (cheats.oneLap == 1 && gameMode != 2)
+    if (cheats.oneLap == 1 && settings.gameMode != 2)
         lapCount = 1;
     for (i = 0; i < carCount; i++) {
         cars[i].gate = firstGate;
@@ -1432,7 +1432,7 @@ int raceInit(void)
         cars[i].time = 0;
         cars[i].finalPlace = -1;
     }
-    if (screenSize == 0 && twoPlayers == 1)
+    if (settings.screenSize == 0 && settings.twoPlayers == 1)
         hudLayout = 0;
     else
         hudLayout = 1;
@@ -1542,7 +1542,7 @@ int raceRun(void)
             cars[i].speed = 0;
         }
         if (startCalls[0]->work[3] > 409600.0) {
-            for (i = 0; i <= twoPlayers; i++)
+            for (i = 0; i <= settings.twoPlayers; i++)
                 cameraCalls0[i] = cameraAddCall(playerCameras[i], chaseCamera, &cars[i], 0, 1);
             raceStage = 2;
             unk46a028[3] = 0;
@@ -1554,7 +1554,7 @@ int raceRun(void)
         raceStep(1);
         break;
     case 2:
-        for (i = 0; i <= twoPlayers; i++) {
+        for (i = 0; i <= settings.twoPlayers; i++) {
             if (!cars[i].computer && cars[i].lap == lapCount && cameraCalls0[i]) {
                 winCalls[i] = cameraAddCall(playerCameras[i], winCamera, &cars[i], 0, 1);
                 cameraRemoveCall(playerCameras[i], cameraCalls1[i]);
@@ -1564,9 +1564,9 @@ int raceRun(void)
                 finished++;
             }
         }
-        if (twoPlayers == 0 && finished == 1 || twoPlayers == 1 && finished == 2) {
+        if (settings.twoPlayers == 0 && finished == 1 || settings.twoPlayers == 1 && finished == 2) {
             raceStage = 3;
-            if (twoPlayers == 1) {
+            if (settings.twoPlayers == 1) {
                 unk468fc0 = 1;
                 cameraHide(playerCameras[1]);
                 CAMERA(playerCameras[0])->x0 = 0;
@@ -1584,13 +1584,13 @@ int raceRun(void)
             CAMERA(playerCameras[0])->y0 = 0;
             CAMERA(playerCameras[0])->x1 = screenMode->w;
             CAMERA(playerCameras[0])->y1 = screenMode->h;
-            if (screenSize == 0)
+            if (settings.screenSize == 0)
                 CAMERA(endCamera)->unk04 = 0x1000;
-            else if (screenSize == 1)
+            else if (settings.screenSize == 1)
                 CAMERA(endCamera)->unk04 = 0x2000;
-            else if (screenSize == 2)
+            else if (settings.screenSize == 2)
                 CAMERA(endCamera)->unk04 = 0x2800;
-            if (gameMode != 2)
+            if (settings.gameMode != 2)
                 endCall = cameraAddCall(endCamera, timesShow, 0, 0, 1);
             else
                 endCall = cameraAddCall(endCamera, placesShow, 0, 0, 1);
@@ -1602,7 +1602,7 @@ int raceRun(void)
             raceStage = 4;
             cameraRemoveCall(endCamera, endCall);
             endCall = 0;
-            if (gameMode != 2)
+            if (settings.gameMode != 2)
                 resultCall = cameraAddCall(endCamera, bestShow, 0, 0, 1);
             else
                 resultCall = 0;
@@ -1610,14 +1610,14 @@ int raceRun(void)
         raceStep(0);
         break;
     case 4:
-        if (gameMode == 2 || SKIP) {
+        if (settings.gameMode == 2 || SKIP) {
             raceStage = 5;
             if (resultCall) {
                 cameraRemoveCall(endCamera, resultCall);
                 resultCall = 0;
             }
-            if (hiddenStars.Count() == 3 || raceWon == 1 && gameMode == 0 && world == 1 &&
-                (gameLevel == 0 && prizeLocked(0) || gameLevel == 1 && prizeLocked(5))) {
+            if (hiddenStars.Count() == 3 || settings.raceWon == 1 && settings.gameMode == 0 && settings.world == 1 &&
+                (settings.gameLevel == 0 && prizeLocked(0) || settings.gameLevel == 1 && prizeLocked(5))) {
                 prizeCall = cameraAddCall(endCamera, prizeShow, 0, 0, 1);
                 soundPlayer.Play(0, sounds[20], 0, 22050, 0);
                 soundPlayer.Play(0, sounds[3], -750, 22050, 0);
@@ -2000,7 +2000,7 @@ void pushesStep(void)
                 pos.vx = cars[i].model->coord->pos.vx;
                 pos.vy = cars[i].model->coord->pos.vy;
                 pos.vz = cars[i].model->coord->pos.vz;
-                if (!twoPlayers) {
+                if (!settings.twoPlayers) {
                     if (screenEffect->State() == 0)
                         screenEffect->Start(1, &pos);
                 } else {
@@ -2135,7 +2135,7 @@ void blastsStep(void)
                     pos.vx = cars[i].model->coord->pos.vx;
                     pos.vy = cars[i].model->coord->pos.vy;
                     pos.vz = cars[i].model->coord->pos.vz;
-                    if (!twoPlayers) {
+                    if (!settings.twoPlayers) {
                         if (screenEffect->State() == 0)
                             screenEffect->Start(1, &pos);
                     } else {

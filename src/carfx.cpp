@@ -390,7 +390,7 @@ void carsKnockOut(void)
     Coord *coord;
     Car car;
 
-    if (gameMode == 2) {
+    if (settings.gameMode == 2) {
         for (i = 0; i < carCount; i++) {
             if (cars[i].place == carCount - 2 && cars[i].lap > knockOutLap) {
                 knockOutLap = cars[i].lap;
@@ -400,7 +400,7 @@ void carsKnockOut(void)
                 }
                 if (j >= carCount)
                     j = carCount - 1;
-                if (!twoPlayers && j == 0 && !cars[0].computer) {
+                if (!settings.twoPlayers && j == 0 && !cars[0].computer) {
                     winCalls[0] = cameraAddCall(playerCameras[0], winCamera, cars, 0, 1);
                     cameraRemoveCall(playerCameras[0], cameraCalls0[0]);
                     cameraCalls0[0] = 0;
@@ -416,22 +416,22 @@ void carsKnockOut(void)
                     CAMERA(playerCameras[0])->y0 = 0;
                     CAMERA(playerCameras[0])->x1 = screenMode->w;
                     CAMERA(playerCameras[0])->y1 = screenMode->h;
-                    if (screenSize == 0)
+                    if (settings.screenSize == 0)
                         CAMERA(endCamera)->unk04 = 0x1000;
-                    else if (screenSize == 1)
+                    else if (settings.screenSize == 1)
                         CAMERA(endCamera)->unk04 = 0x2000;
-                    else if (screenSize == 2)
+                    else if (settings.screenSize == 2)
                         CAMERA(endCamera)->unk04 = 0x2800;
                     endCall = cameraAddCall(endCamera, placesShow, 0, 0, 1);
                     raceStage = 3;
                 }
-                if (twoPlayers == 1 && j < 2 && !cars[j].computer) {
+                if (settings.twoPlayers == 1 && j < 2 && !cars[j].computer) {
                     if (j == 0) {
                         hiddenStars.SecondToFirst();
                         firstOut = 1;
                         cameraCalls0[0]->work[4] = 1;
                     }
-                    twoPlayers = 0;
+                    settings.twoPlayers = 0;
                     cameraRemoveCall(playerCameras[1], cameraCalls0[1]);
                     cameraCalls0[1] = 0;
                     cameraRemoveCall(playerCameras[1], cameraCalls1[1]);

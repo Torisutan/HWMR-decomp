@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <dinput.h>
 #include "libgpu.h"
+#include "settings.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -19,9 +20,6 @@ extern "C" {
 #define PADRleft    (1 << 7)
 #define PADRright   (1 << 5)
 
-#define PLAYERS 2
-#define JOYSTICKS 10
-
 #define PAD_CLOSED 2    /* values of Pad.state */
 #define PAD_OPEN 3
 
@@ -33,24 +31,10 @@ typedef struct {
     IDirectInputDevice2 *device;    /* 0c joystick */
 } Pad;
 
-/* What a player chose in the options. Names inferred. */
-#define CONTROL_KEYBOARD 0
-#define CONTROL_MOUSE 1     /* from 2 on: joysticks */
-
-typedef struct {
-    int device;
-    int unk04[30];
-    int kind;               /* 7c of car */
-    int unk80;
-    int keys[6];            /* 84 DIK_ codes, -1 = none; for PADRup, PADRdown, PADRleft, PADRright, PADLdown, PADLup */
-} PlayerControls;
-
 typedef struct {
     short x, y;
 } MousePos;
 
-extern PlayerControls controls[PLAYERS];
-extern int raceTwoPlayers;
 extern Pad pads[PLAYERS];
 extern u_char keys[256];
 extern u_char keysPressed[256];

@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **83.4 %** of the written code bytes `#########################.....`  
-Byte-identical: **94.5 %** of the written functions `############################..`
+Byte-identical: **84.2 %** of the written code bytes `#########################.....`  
+Byte-identical: **95.2 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 675 (94.5 %) | 271,556 (83.4 %) |
-| Written, not yet byte-identical | 39 | 54,240 |
+| Byte-identical with the original | 680 (95.2 %) | 274,276 (84.2 %) |
+| Written, not yet byte-identical | 34 | 51,520 |
 | **Written in total** | **714** | **325,796** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -48,7 +48,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/body.c` | 11/12 | 52.9 % |
 | `src/camera.c` | 17/17 | 100.0 % |
 | `src/carfx.cpp` | 7/7 | 100.0 % |
-| `src/cars.c` | 8/12 | 23.7 % |
+| `src/cars.c` | 9/12 | 42.8 % |
 | `src/cd.cpp` | 10/10 | 100.0 % |
 | `src/cheats.cpp` | 6/6 | 100.0 % |
 | `src/clipped.cpp` | 12/13 | 84.7 % |
@@ -59,7 +59,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/debug.c` | 5/5 | 100.0 % |
 | `src/drawtri.cpp` | 7/7 | 100.0 % |
 | `src/file.c` | 17/17 | 100.0 % |
-| `src/forces.c` | 20/23 | 91.4 % |
+| `src/forces.c` | 21/23 | 92.7 % |
 | `src/game.cpp` | 12/13 | 95.7 % |
 | `src/gte.c` | 12/12 | 100.0 % |
 | `src/input.cpp` | 9/9 | 100.0 % |
@@ -77,9 +77,9 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/menu.cpp` | 8/8 | 100.0 % |
 | `src/menuitem.cpp` | 44/44 | 100.0 % |
 | `src/menulist.cpp` | 6/6 | 100.0 % |
-| `src/menusprites.cpp` | 5/7 | 44.9 % |
+| `src/menusprites.cpp` | 6/7 | 57.2 % |
 | `src/model.cpp` | 3/3 | 100.0 % |
-| `src/options.cpp` | 4/5 | 72.1 % |
+| `src/options.cpp` | 5/5 | 100.0 % |
 | `src/particles.c` | 8/10 | 37.9 % |
 | `src/physics.c` | 19/20 | 78.0 % |
 | `src/pictures.cpp` | 11/11 | 100.0 % |
@@ -93,7 +93,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/shadow.c` | 8/9 | 89.9 % |
 | `src/shape.c` | 25/25 | 100.0 % |
 | `src/shards.cpp` | 9/9 | 100.0 % |
-| `src/shockwave.cpp` | 11/16 | 29.4 % |
+| `src/shockwave.cpp` | 12/16 | 32.6 % |
 | `src/skid.c` | 5/6 | 77.4 % |
 | `src/sound.cpp` | 16/18 | 45.1 % |
 | `src/span.asm` | 6/6 | 100.0 % |

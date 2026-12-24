@@ -1386,6 +1386,8 @@ int motorStep(Car *car)
 
     if (tenth < 0)
         car->motor = 0;
+    if (tenth > limit)      /* the exe shows that tenth is set again here under a condition and not used; which condition is a guess */
+        tenth = limit;
     if (!car->gas && !car->unk3fd) {
         car->motor -= 400;
         if (car->motor < 0)
