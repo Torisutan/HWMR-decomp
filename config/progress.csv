@@ -610,7 +610,7 @@ address,name,file,bytes,identical
 00449b00,ScreenEffect::Bend,src/shockwave.cpp,192,1
 00449bc0,ScreenEffect::Step,src/shockwave.cpp,112,1
 00449c30,ScreenEffect::Advance,src/shockwave.cpp,240,1
-00449d20,ScreenEffect::Spread,src/shockwave.cpp,208,0
+00449d20,ScreenEffect::Spread,src/shockwave.cpp,208,1
 00449df0,ScreenEffect::Stamp,src/shockwave.cpp,336,1
 00449f40,ScreenEffect::Bend2,src/shockwave.cpp,1584,0
 0044a580,ScreenEffect::Bend4,src/shockwave.cpp,2256,0

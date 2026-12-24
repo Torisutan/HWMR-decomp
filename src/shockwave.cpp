@@ -311,24 +311,29 @@ void ScreenEffect::Advance(int time)
 // FUNCTION: HOTWHEELS 0x00449d20
 void ScreenEffect::Spread(int wave, int time)
 {
-    int *p;
-    int x, y;
-
     if (this->time[wave] < 187500) {
+        int *p;
+        int x, y, sum;
+
         Stamp(wave);
         p = heights[wave][second[wave] != 0] + WAVE_W + 1;
         for (y = 0; y < WAVE_H - 2; y++) {
             for (x = 0; x < WAVE_W - 2; x++) {
-                *p = (p[-WAVE_W] + p[WAVE_W] + p[-1] + p[1]) >> 2;
+                sum = p[-WAVE_W] + p[WAVE_W] + p[-1] + p[1];
+                *p = sum >> 2;
                 p++;
             }
             p += 2;
         }
     } else {
+        int *p;
+        int x, y, sum;
+
         p = heights[wave][second[wave] != 0] + WAVE_W + 1;
         for (y = 0; y < WAVE_H - 2; y++) {
             for (x = 0; x < WAVE_W - 2; x++) {
-                *p = (p[-WAVE_W] + p[WAVE_W] + p[-1] + p[0] * 2 + p[1]) >> 5;
+                sum = p[-WAVE_W] + p[WAVE_W] + p[-1] + p[0] * 2 + p[1];
+                *p = sum >> 5;
                 p++;
             }
             p += 2;

@@ -28,12 +28,12 @@ two players, Direct3D and the higher resolutions.
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
 Byte-identical: **89.3 %** of the written code bytes `##########################....`  
-Byte-identical: **96.9 %** of the written functions `#############################.`
+Byte-identical: **97.1 %** of the written functions `#############################.`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 692 (96.9 %) | 290,868 (89.3 %) |
-| Written, not yet byte-identical | 22 | 35,024 |
+| Byte-identical with the original | 693 (97.1 %) | 291,076 (89.3 %) |
+| Written, not yet byte-identical | 21 | 34,816 |
 | **Written in total** | **714** | **325,892** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -93,7 +93,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/shadow.c` | 8/9 | 89.9 % |
 | `src/shape.c` | 25/25 | 100.0 % |
 | `src/shards.cpp` | 9/9 | 100.0 % |
-| `src/shockwave.cpp` | 12/16 | 32.6 % |
+| `src/shockwave.cpp` | 13/16 | 34.6 % |
 | `src/skid.c` | 6/6 | 100.0 % |
 | `src/sound.cpp` | 17/18 | 88.3 % |
 | `src/span.asm` | 6/6 | 100.0 % |
