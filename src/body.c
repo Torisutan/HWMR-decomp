@@ -152,12 +152,13 @@ int bodySet(int heap, Object *object, Body *body)
 {
     char name[64];
     short sumX = 0, sumY = 0, sumZ = 0;
-    int midX, midY, midZ;
+    Vec3 mid;
     short lowX, lowY, lowZ, highY;
     short edgeZ;                /* computed five times, never used */
     SVECTOR *v;
     int i;
     int length;
+    int y, z;
 
     v = object->type->vertices[0];
     for (i = 0; i < object->type->vertexCount[0]; i++) {
@@ -165,11 +166,16 @@ int bodySet(int heap, Object *object, Body *body)
         sumY += v[i].vy;
         sumZ += v[i].vz;
     }
-    midX = (short)(sumX / object->type->vertexCount[0]);
-    midY = (short)(sumY / object->type->vertexCount[0]);
-    midZ = (short)(sumZ / object->type->vertexCount[0]);
-    body->radius = squareRootInt((short)(v[0].vx - midX) * (short)(v[0].vx - midX) + (short)(v[0].vz - midZ) * (short)(v[0].vz - midZ)
-        + (short)(v[0].vy - midY) * (short)(v[0].vy - midY));
+    sumX /= object->type->vertexCount[0];
+    sumY /= object->type->vertexCount[0];
+    sumZ /= object->type->vertexCount[0];
+    mid.vx = sumX;
+    mid.vy = sumY;
+    mid.vz = sumZ;
+    sumX = v[0].vx - mid.vx;
+    sumY = v[0].vy - mid.vy;
+    sumZ = v[0].vz - mid.vz;
+    body->radius = squareRootInt(sumX * sumX + sumY * sumY + sumZ * sumZ);
     name[8] = 0;                /* the rest is never set */
     if (strcmp(name, "APA_TRAC") == 0) {
         body->state.unk12c = 960;
@@ -295,7 +301,9 @@ int bodySet(int heap, Object *object, Body *body)
     crossProduct4(&body->state.corners[1], &body->state.corners[4], &body->state.corners[7], &body->state.axes[1]);
     if (abs(body->state.axes[1].vx) > 0xffff || abs(body->state.axes[1].vy) > 0xffff || abs(body->state.axes[1].vz) > 0xffff)
         SystemError('W', 3);
-    length = squareRootInt(body->state.axes[1].vx * body->state.axes[1].vx + body->state.axes[1].vy * body->state.axes[1].vy + body->state.axes[1].vz * body->state.axes[1].vz);
+    y = body->state.axes[1].vy;
+    z = body->state.axes[1].vz;
+    length = squareRootInt(body->state.axes[1].vx * body->state.axes[1].vx + y * y + z * z);
     body->state.axes[1].vx = (body->state.axes[1].vx << 12) / length;
     body->state.axes[1].vy = (body->state.axes[1].vy << 12) / length;
     body->state.axes[1].vz = (body->state.axes[1].vz << 12) / length;

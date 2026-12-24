@@ -399,7 +399,7 @@ address,name,file,bytes,identical
 004316c0,matrixCopy,src/body.c,80,1
 00431710,bodiesInit,src/body.c,432,1
 004318c0,bodiesExit,src/body.c,16,1
-004318d0,bodySet,src/body.c,1920,0
+004318d0,bodySet,src/body.c,1920,1
 00432050,bodyOtClear,src/body.c,32,1
 00432070,bodyOtDraw,src/body.c,32,1
 00432090,physicsStep,src/cars.c,336,1
