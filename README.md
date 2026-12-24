@@ -27,14 +27,14 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **86.8 %** of the written code bytes `##########################....`  
-Byte-identical: **96.1 %** of the written functions `############################..`
+Byte-identical: **87.3 %** of the written code bytes `##########################....`  
+Byte-identical: **96.2 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 686 (96.1 %) | 282,964 (86.8 %) |
-| Written, not yet byte-identical | 28 | 42,864 |
-| **Written in total** | **714** | **325,828** |
+| Byte-identical with the original | 687 (96.2 %) | 284,644 (87.3 %) |
+| Written, not yet byte-identical | 27 | 41,248 |
+| **Written in total** | **714** | **325,892** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
 without a caller, code that the compiler makes by itself (start-up functions, destructors), import thunks and a jump table.
@@ -55,7 +55,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/collide.c` | 10/12 | 51.7 % |
 | `src/coord.cpp` | 2/2 | 100.0 % |
 | `src/d3d.cpp` | 23/23 | 100.0 % |
-| `src/ddraw.cpp` | 33/34 | 77.4 % |
+| `src/ddraw.cpp` | 34/34 | 100.0 % |
 | `src/debug.c` | 5/5 | 100.0 % |
 | `src/drawtri.cpp` | 7/7 | 100.0 % |
 | `src/file.c` | 17/17 | 100.0 % |

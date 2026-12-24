@@ -841,10 +841,11 @@ bool DDraw::SetMode(u_short w, u_short h, char bpp)
     Clear();
     OffscreenToBack();
     Flip();
-    Copy(offscreen, backBuffer);
+    OffscreenToBack();
     Flip();
     if (!hardware) {
-        ClearPalette();
+        for (int i = 0; i < 256; i++)
+            palette[i].r = palette[i].g = palette[i].b = 0;
         SetPalette();
     }
     return true;

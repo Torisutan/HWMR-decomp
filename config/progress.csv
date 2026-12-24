@@ -570,7 +570,7 @@ address,name,file,bytes,identical
 00447210,DDraw::ReleaseSurfaces,src/ddraw.cpp,144,1
 004472a0,DDraw::Restore,src/ddraw.cpp,64,1
 004472e0,DDraw::FindMode,src/ddraw.cpp,192,1
-004473a0,DDraw::SetMode,src/ddraw.cpp,1616,0
+004473a0,DDraw::SetMode,src/ddraw.cpp,1680,1
 00447a30,DDraw::SetPalette,src/ddraw.cpp,272,1
 00447b40,DDraw::ClearPalette,src/ddraw.cpp,32,1
 00447b60,DDraw::Lock,src/ddraw.cpp,224,1
