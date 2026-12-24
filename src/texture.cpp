@@ -274,13 +274,14 @@ Texture *textureLoadTga(Texture *tex, TgaHeader *tga, int unused, int x, int y)
         return 0;
     bottomUp = ~tga->descriptor & 0x20;
     colors = tga->data + tga->idLength;
-    src = colors + ((tga->colorMapLength[1] << 8) + tga->colorMapLength[0]) * (tga->colorMapBits >> 3);
     w = tga->w;
     h = tga->h;
+    src = colors + ((tga->colorMapLength[1] << 8) + tga->colorMapLength[0]) * (tga->colorMapBits >> 3);
     if (bottomUp) {
         row = h - 1;
         step = -1;
-    } else {
+    }
+    if (!bottomUp) {
         row = 0;
         step = 1;
     }

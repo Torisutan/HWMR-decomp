@@ -410,7 +410,7 @@ address,name,file,bytes,identical
 004327c0,wheelSet1,src/cars.c,32,1
 004327e0,wheelSet2,src/cars.c,48,1
 00432810,wheelSet3,src/cars.c,48,1
-00432840,wheelMove0,src/cars.c,1568,0
+00432840,wheelMove0,src/cars.c,1568,1
 00432e60,wheelMove1,src/cars.c,1568,1
 00433480,wheelMove2,src/cars.c,1584,1
 00433ab0,wheelMove3,src/cars.c,1584,1

@@ -292,9 +292,13 @@ int wheelMove0(Car *car)
         state->unk24.vz = (nz * length) >> 12;
         length = squareRootInt(side.vx * side.vx + side.vy * side.vy + side.vz * side.vz);
         if (length) {
-            push.dir.vx = side.vx / length;
-            push.dir.vy = side.vy / length;
-            push.dir.vz = side.vz / length;
+            /* divided in place only here, not in the other three; which of the parts were is not certain */
+            side.vx /= length;
+            push.dir.vx = side.vx;
+            side.vy /= length;
+            push.dir.vy = side.vy;
+            side.vz /= length;
+            push.dir.vz = side.vz;
             push.size = (length * 2500) >> 12;
             move.vx = 0x1000;
             move.vy = 0x1000;

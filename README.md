@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **89.3 %** of the written code bytes `##########################....`  
-Byte-identical: **97.1 %** of the written functions `#############################.`
+Byte-identical: **89.8 %** of the written code bytes `##########################....`  
+Byte-identical: **97.2 %** of the written functions `#############################.`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 693 (97.1 %) | 291,076 (89.3 %) |
-| Written, not yet byte-identical | 21 | 34,816 |
+| Byte-identical with the original | 694 (97.2 %) | 292,644 (89.8 %) |
+| Written, not yet byte-identical | 20 | 33,248 |
 | **Written in total** | **714** | **325,892** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -48,7 +48,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/body.c` | 12/12 | 100.0 % |
 | `src/camera.c` | 17/17 | 100.0 % |
 | `src/carfx.cpp` | 7/7 | 100.0 % |
-| `src/cars.c` | 11/12 | 81.0 % |
+| `src/cars.c` | 12/12 | 100.0 % |
 | `src/cd.cpp` | 10/10 | 100.0 % |
 | `src/cheats.cpp` | 6/6 | 100.0 % |
 | `src/clipped.cpp` | 12/13 | 84.7 % |
