@@ -1275,7 +1275,7 @@ void gaugeDraw(Object *camera, Car *car)
     else if (gaugeTime > 0x7800 && car->unk06c == 1 && car->unk05a)
         hudDraw(camera, hudTexture, PART(pushParts[hudLayout][1]), CAMERA(camera)->x1 - pushParts[hudLayout][1].u1 - gaugeX + pushParts[hudLayout][1].u0,
                 CAMERA(camera)->y1 - pushParts[hudLayout][1].v1 - gaugeY + pushParts[hudLayout][1].v0, 1);
-    else if (car->unk06c == 1 && car->unk05a || car->unk06c == 2 && car->unk05a)
+    else if (gaugeTime <= 0x7800 && car->unk06c == 1 && car->unk05a || car->unk06c == 2 && car->unk05a)
         hudDraw(camera, hudTexture, PART(pushParts[hudLayout][0]), CAMERA(camera)->x1 - pushParts[hudLayout][0].u1 - gaugeX + pushParts[hudLayout][0].u0,
                 CAMERA(camera)->y1 - pushParts[hudLayout][0].v1 - gaugeY + pushParts[hudLayout][0].v0, 1);
 

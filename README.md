@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **87.3 %** of the written code bytes `##########################....`  
-Byte-identical: **96.2 %** of the written functions `############################..`
+Byte-identical: **88.0 %** of the written code bytes `##########################....`  
+Byte-identical: **96.4 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 687 (96.2 %) | 284,644 (87.3 %) |
-| Written, not yet byte-identical | 27 | 41,248 |
+| Byte-identical with the original | 688 (96.4 %) | 286,756 (88.0 %) |
+| Written, not yet byte-identical | 26 | 39,136 |
 | **Written in total** | **714** | **325,892** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -84,7 +84,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/physics.c` | 19/20 | 78.0 % |
 | `src/pictures.cpp` | 11/11 | 100.0 % |
 | `src/polylist.cpp` | 1/1 | 100.0 % |
-| `src/race.cpp` | 29/31 | 83.1 % |
+| `src/race.cpp` | 30/31 | 91.1 % |
 | `src/records.cpp` | 8/8 | 100.0 % |
 | `src/render.cpp` | 1/1 | 100.0 % |
 | `src/root.c` | 2/2 | 100.0 % |
