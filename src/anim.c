@@ -389,6 +389,7 @@ int animBlend(WorkPose *pose0, WorkNode *nodes0, int which0, WorkPose *pose1, Wo
     AnimPose *p0, *p1;
     AnimNode *node0, *node1;
     char *list0, *list1;
+    WorkNode *to0, *to1;
     int i, n;
 
     if (!which0) {
@@ -423,32 +424,34 @@ int animBlend(WorkPose *pose0, WorkNode *nodes0, int which0, WorkPose *pose1, Wo
     }
     for (i = 0; i < nodeCount; i++) {
         n = list0[i];
+        to0 = &nodes0[n];
         if (nodes0[n].mode == 1) {
-            nodes0[n].mode = 2;
-            nodes0[n].q[0] += node0[i].q[0];
-            nodes0[n].q[1] += node0[i].q[1];
-            nodes0[n].q[2] += node0[i].q[2];
-            nodes0[n].q[3] += node0[i].q[3];
+            to0->mode = 2;
+            to0->q[0] += node0[i].q[0];
+            to0->q[1] += node0[i].q[1];
+            to0->q[2] += node0[i].q[2];
+            to0->q[3] += node0[i].q[3];
         } else if (nodes0[n].mode == 0) {
-            nodes0[n].mode = 2;
-            nodes0[n].q[0] = node0[i].q[0];
-            nodes0[n].q[1] = node0[i].q[1];
-            nodes0[n].q[2] = node0[i].q[2];
-            nodes0[n].q[3] = node0[i].q[3];
+            to0->mode = 2;
+            to0->q[0] = node0[i].q[0];
+            to0->q[1] = node0[i].q[1];
+            to0->q[2] = node0[i].q[2];
+            to0->q[3] = node0[i].q[3];
         }
         n = list1[i];
+        to1 = &nodes1[n];
         if (nodes1[n].mode == 1) {
-            nodes1[n].mode = 2;
-            nodes1[n].q[0] += node1[i].q[0];
-            nodes1[n].q[1] += node1[i].q[1];
-            nodes1[n].q[2] += node1[i].q[2];
-            nodes1[n].q[3] += node1[i].q[3];
+            to1->mode = 2;
+            to1->q[0] += node1[i].q[0];
+            to1->q[1] += node1[i].q[1];
+            to1->q[2] += node1[i].q[2];
+            to1->q[3] += node1[i].q[3];
         } else if (nodes0[n].mode == 0) {           /* bug of the original: nodes1 is meant */
-            nodes1[n].mode = 2;
-            nodes1[n].q[0] = node1[i].q[0];
-            nodes1[n].q[1] = node1[i].q[1];
-            nodes1[n].q[2] = node1[i].q[2];
-            nodes1[n].q[3] = node1[i].q[3];
+            to1->mode = 2;
+            to1->q[0] = node1[i].q[0];
+            to1->q[1] = node1[i].q[1];
+            to1->q[2] = node1[i].q[2];
+            to1->q[3] = node1[i].q[3];
         }
     }
     pose1->pos.vx = BLEND(pose0->pos.vx, pose1->pos.vx, t);

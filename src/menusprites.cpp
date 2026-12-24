@@ -128,7 +128,7 @@ void MenuSprites::DrawBars(short x, short kind)
     double value;
     int steps = menuStep / 2048 + 1;
     int i, j;
-    short v;
+    short v, y;
 
     for (i = 0; i < steps; i++)
         barsX += (x - barsX) / 5;
@@ -181,10 +181,11 @@ void MenuSprites::DrawBars(short x, short kind)
             }
         }
         for (i = 0; i < 4; i++) {
+            v = i * 18 + 167;
+            y = barsY + i * 22 + 10;
             if (bars[i] > 1.0)
                 bars[i] = 1.0;
-            v = i * 18 + 167;
-            hudDraw(menuCamera, texture, 97, v, (int)(bars[i] * 154 + 97), v + 17, barsX + 38, barsY + i * 22 + 10, 1);
+            hudDraw(menuCamera, texture, 97, v, (int)(bars[i] * 154 + 97), v + 17, barsX + 38, y, 1);
         }
         hudDraw(menuCamera, texture, 1, 61, 205, 166, barsX, barsY, 1);
     }

@@ -6,7 +6,7 @@ address,name,file,bytes,identical
 004015d0,animUpdateSkeleton,src/anim.c,864,1
 00401930,animStep,src/anim.c,416,1
 00401ad0,animBetween,src/anim.c,560,1
-00401d00,animBlend,src/anim.c,784,0
+00401d00,animBlend,src/anim.c,784,1
 00402010,animApply,src/anim.c,528,1
 00402220,animApplyStep,src/anim.c,640,1
 004024a0,animTouch,src/anim.c,48,1
