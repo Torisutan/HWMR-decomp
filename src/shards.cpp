@@ -50,7 +50,7 @@ void Shards::Draw(Object *camera)
     POLY_FT3 *p = (POLY_FT3 *)db->prim;
     Camera *view = (Camera *)camera->type;
     Coord *coord = camera->coord;
-    Matrix33 inverse;
+    WideMatrix inverse;
     union {
         SVECTOR corner[3];
         DVECTOR sxy[3];

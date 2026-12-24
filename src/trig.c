@@ -7,7 +7,7 @@ short *sinTable;
 
 /* Angle of the point (x, y), found by halving. Starts with the cosine or the sine, whichever changes more there. */
 // FUNCTION: HOTWHEELS 0x004399b0
-int ratan2(int y, int x)
+short ratan2(int y, int x)
 {
     int angle, step, ax, ay, s;
 
@@ -37,9 +37,7 @@ int ratan2(int y, int x)
     }
     if (x < 0)
         angle = 0x8000 - angle;
-    if (y < 0)
-        angle = -angle;
-    return (short)angle;
+    return y < 0 ? -angle : (short)angle;
 }
 
 /* Square root of numbers below 0x1000000. */

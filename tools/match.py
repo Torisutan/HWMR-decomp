@@ -171,7 +171,7 @@ def main():
         sys.exit('orig/HotWheels.exe is not the expected file')
     files = [os.path.abspath(f) for f in a.files] or [f for f in hw.sources() if not f.endswith('.h')]
     table = known_symbols()
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(min(8, os.cpu_count() or 6)) as ex:
         jobs = {(f, c): ex.submit(run, f, c, table) for f in files for c in hw.COMPILERS}
     ok = total = size = 0
     for f in files:

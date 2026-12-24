@@ -668,8 +668,6 @@ D3dTexture::D3dTexture(DDraw *owner, Texture *tex, Color *colors, bool transpare
 {
     DDSURFACEDESC2 desc;
     TextureFormat *format;
-    u_char *src;
-    DWORD x, y;
     int result;
 
     texture = 0;
@@ -710,7 +708,8 @@ D3dTexture::D3dTexture(DDraw *owner, Texture *tex, Color *colors, bool transpare
         return;
     }
     if (format->bits == 8 && !format->hasPalette) {
-        u_char *dst;
+        u_char *src, *dst;
+        DWORD x, y;
 
         src = tex->pixels;
         dst = (u_char *)desc.lpSurface;
@@ -721,7 +720,8 @@ D3dTexture::D3dTexture(DDraw *owner, Texture *tex, Color *colors, bool transpare
             dst += desc.lPitch;
         }
     } else if (format->bits == 8 && format->hasPalette) {
-        u_char *dst;
+        u_char *src, *dst;
+        DWORD x, y;
 
         src = tex->pixels;
         dst = (u_char *)desc.lpSurface;
@@ -743,7 +743,9 @@ D3dTexture::D3dTexture(DDraw *owner, Texture *tex, Color *colors, bool transpare
             dst += desc.lPitch;
         }
     } else if (format->bits == 16) {
+        u_char *src;
         u_short *dst;
+        DWORD x, y;
 
         src = tex->pixels;
         dst = (u_short *)desc.lpSurface;
@@ -754,7 +756,9 @@ D3dTexture::D3dTexture(DDraw *owner, Texture *tex, Color *colors, bool transpare
             dst = (u_short *)((u_char *)dst + desc.lPitch);
         }
     } else if (format->bits == 32) {
+        u_char *src;
         u_long *dst;
+        DWORD x, y;
 
         src = tex->pixels;
         dst = (u_long *)desc.lpSurface;

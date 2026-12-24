@@ -86,22 +86,31 @@ char unk468fc0;
 // GLOBAL: HOTWHEELS 0x0045f2a0
 short raceFade = -1;
 
+/* Inlined in fileFind; there is no copy of its own in the exe, so it was static or inline. The name is ours. */
+static int fileThere(char *name)
+{
+    FILE *file;
+
+    file = fopen(name, "r");
+    if (file) {
+        fclose(file);
+        return 1;
+    }
+    return 0;
+}
+
 /* Open a file for change in the first of the folders that has it. The list ends with "". */
 // FUNCTION: HOTWHEELS 0x004110e0
 FILE *fileFind(char *name, char **folders)
 {
     char path[516];
-    FILE *file;
     int i;
 
     for (i = 0; *folders[i]; i++) {
         strcpy(path, folders[i]);
         strcat(path, name);
-        file = fopen(name, "r");
-        if (file) {
-            fclose(file);
+        if (fileThere(name))
             return fopen(path, "rb+");
-        }
     }
     return 0;
 }

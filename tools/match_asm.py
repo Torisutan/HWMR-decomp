@@ -2,14 +2,14 @@
 """Assemble src/*.asm with the ml.exe of VC6 SP3 and compare the whole code of each module with the exe, byte for byte.
 
 The module starts at the address of its first FUNCTION line; the others are checked against their symbols."""
-import glob, os, re, shutil, struct, subprocess, sys, tempfile
+import glob, os, re, shutil, struct, sys, tempfile
 import hw
 
 
 def assemble(src):
     out = os.path.join(tempfile.mkdtemp(prefix='hw_'), 'o.obj')
-    r = subprocess.run([os.path.join(hw.COMPILERS['sp3'], 'Bin', 'ml.exe'), '/nologo', '/c', '/coff', '/Fo' + out, src],
-                       capture_output=True, text=True)
+    b = os.path.join(hw.COMPILERS['sp3'], 'Bin')
+    r = hw.tool(os.path.join(b, 'ml.exe'), ['/nologo', '/c', '/coff', '/Fo' + hw.win(out), hw.win(src)], path=[b])
     if r.returncode:
         sys.exit(r.stdout + r.stderr)
     return out

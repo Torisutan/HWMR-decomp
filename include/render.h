@@ -21,6 +21,13 @@ typedef struct {
     short m[3][3];
 } Matrix33;
 
+/* The camera's rotation turned around, before the world is drawn as the camera sees it. It takes 24 bytes on the stack (skidsDraw, playerMark,
+   ScreenEffect::Draw); what the last six were for is not known, nothing uses them. */
+typedef struct {
+    short m[3][3];
+    short unused[3];
+} WideMatrix;
+
 /* Copy a matrix a long at a time. */
 #define copyMatrix(to, from) \
     ((u_long *)(to))[0] = ((u_long *)(from))[0]; \

@@ -126,7 +126,8 @@ void MenuSprites::DrawBars(short x, short kind)
     double least[4];
     double value;
     int steps = menuStep / 2048 + 1;
-    int i, j, v;
+    int i, j;
+    short v;
 
     for (i = 0; i < steps; i++)
         barsX += (x - barsX) / 5;
@@ -154,7 +155,7 @@ void MenuSprites::DrawBars(short x, short kind)
                 most[1] = value;
             if (value < least[1])
                 least[1] = value;
-            value = (backGrips[i] + frontGrips[i]) * 0.5;
+            value = (frontGrips[i] + backGrips[i]) * 0.5;
             if (value > most[2])
                 most[2] = value;
             if (value < least[2])
@@ -167,7 +168,7 @@ void MenuSprites::DrawBars(short x, short kind)
         }
         barTargets[0] = (topSpeeds[kind] - least[0]) / (most[0] - least[0]) * 0.75 + 0.25;
         barTargets[1] = (kindGas[kind] - least[1]) / (most[1] - least[1]) * 0.75 + 0.25;
-        barTargets[2] = ((backGrips[kind] + frontGrips[kind]) * 0.5 - least[2]) / (most[2] - least[2]) * 0.75 + 0.25;
+        barTargets[2] = ((frontGrips[kind] + backGrips[kind]) * 0.5 - least[2]) / (most[2] - least[2]) * 0.75 + 0.25;
         barTargets[3] = (extraPushes[kind] - values00[kind] / 2048.0 - least[3]) / (most[3] - least[3]) * 0.75 + 0.25;
         for (i = 0; i < steps; i++) {
             for (j = 0; j < 4; j++) {

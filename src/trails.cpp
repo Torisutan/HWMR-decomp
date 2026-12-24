@@ -139,7 +139,7 @@ void Trails::Draw(Object *camera)
     POLY_FT4 *p;
     Camera *view;
     Coord *coord;
-    Matrix33 inverse;
+    WideMatrix inverse;
     union {
         SVECTOR corner[4];
         DVECTOR sxy[4];

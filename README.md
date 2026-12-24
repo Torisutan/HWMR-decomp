@@ -27,14 +27,14 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **80.7 %** of the written code bytes `########################......`  
-Byte-identical: **93.3 %** of the written functions `###########################...`
+Byte-identical: **83.4 %** of the written code bytes `#########################.....`  
+Byte-identical: **94.5 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 666 (93.3 %) | 263,028 (80.7 %) |
-| Written, not yet byte-identical | 48 | 62,800 |
-| **Written in total** | **714** | **325,828** |
+| Byte-identical with the original | 675 (94.5 %) | 271,556 (83.4 %) |
+| Written, not yet byte-identical | 39 | 54,240 |
+| **Written in total** | **714** | **325,796** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
 without a caller, code that the compiler makes by itself (start-up functions, destructors), import thunks and a jump table.
@@ -52,15 +52,15 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/cd.cpp` | 10/10 | 100.0 % |
 | `src/cheats.cpp` | 6/6 | 100.0 % |
 | `src/clipped.cpp` | 12/13 | 84.7 % |
-| `src/collide.c` | 9/12 | 41.2 % |
+| `src/collide.c` | 10/12 | 51.7 % |
 | `src/coord.cpp` | 2/2 | 100.0 % |
-| `src/d3d.cpp` | 22/23 | 79.7 % |
+| `src/d3d.cpp` | 23/23 | 100.0 % |
 | `src/ddraw.cpp` | 33/34 | 77.4 % |
 | `src/debug.c` | 5/5 | 100.0 % |
 | `src/drawtri.cpp` | 7/7 | 100.0 % |
 | `src/file.c` | 17/17 | 100.0 % |
-| `src/forces.c` | 19/23 | 89.3 % |
-| `src/game.cpp` | 11/13 | 93.2 % |
+| `src/forces.c` | 20/23 | 91.4 % |
+| `src/game.cpp` | 12/13 | 95.7 % |
 | `src/gte.c` | 12/12 | 100.0 % |
 | `src/input.cpp` | 9/9 | 100.0 % |
 | `src/libgpu.cpp` | 9/9 | 100.0 % |
@@ -84,7 +84,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/physics.c` | 19/20 | 78.0 % |
 | `src/pictures.cpp` | 11/11 | 100.0 % |
 | `src/polylist.cpp` | 1/1 | 100.0 % |
-| `src/race.cpp` | 27/31 | 72.6 % |
+| `src/race.cpp` | 29/31 | 83.1 % |
 | `src/records.cpp` | 8/8 | 100.0 % |
 | `src/render.cpp` | 1/1 | 100.0 % |
 | `src/root.c` | 2/2 | 100.0 % |
@@ -94,7 +94,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/shape.c` | 25/25 | 100.0 % |
 | `src/shards.cpp` | 9/9 | 100.0 % |
 | `src/shockwave.cpp` | 11/16 | 29.4 % |
-| `src/skid.c` | 4/6 | 24.2 % |
+| `src/skid.c` | 5/6 | 77.4 % |
 | `src/sound.cpp` | 16/18 | 45.1 % |
 | `src/span.asm` | 6/6 | 100.0 % |
 | `src/stars.cpp` | 13/13 | 100.0 % |
@@ -103,10 +103,10 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/texture.cpp` | 16/17 | 89.5 % |
 | `src/title.cpp` | 3/3 | 100.0 % |
 | `src/trails.cpp` | 12/12 | 100.0 % |
-| `src/tree.c` | 34/35 | 96.9 % |
+| `src/tree.c` | 35/35 | 100.0 % |
 | `src/trig.c` | 2/3 | 34.5 % |
-| `src/vehicle.c` | 4/5 | 89.6 % |
-| `src/view.c` | 6/7 | 39.1 % |
+| `src/vehicle.c` | 5/5 | 100.0 % |
+| `src/view.c` | 6/7 | 39.2 % |
 | `src/wall.c` | 19/19 | 100.0 % |
 | `src/wavread.cpp` | 10/10 | 100.0 % |
 

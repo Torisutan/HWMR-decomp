@@ -177,7 +177,7 @@ void skidsDraw(Scene *s, Object *camera)
     POLY_FT4 *p = (POLY_FT4 *)db->prim;
     Camera *view = (Camera *)camera->type;
     Coord *coord = camera->coord;
-    Matrix33 inverse;
+    WideMatrix inverse;
     DVECTOR sxy[6];         /* four are used */
     struct {
         short z, pad;

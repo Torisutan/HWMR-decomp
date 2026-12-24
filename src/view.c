@@ -437,7 +437,7 @@ void gateView(Object *object, ViewLevel *from, ViewLevel *to)
         union { short c[12]; Matrix33 rot; } view;          /* the corners as seen by the view, 3 shorts each */
         union { SVECTOR q[4]; Matrix33 rot; } screen;       /* the corners on the screen */
     } work;
-    int x, y, z, ry, rz, fx, fy, fz, ux, uz, xx, yy, zz, d;     /* later y is the x of "right" and x the y of "up" */
+    int x, y, z, rx, ry, rz, ux, uy, uz, fx, fy, fz, xx, yy, zz, d;      /* right, up, forward */
     int left, top, i, k, depth, flag, flag2;
     int slope;
 
@@ -674,27 +674,32 @@ void gateView(Object *object, ViewLevel *from, ViewLevel *to)
         next->y0 = work.screen.q[0].vy;
         next->x1 = work.screen.q[1].vx;
         next->y1 = work.screen.q[1].vy;
-        /* directions right, up and forward (to the middle of the gate), 0x400 long */
+        /* directions right, up and forward (to the middle of the gate), 0x400 long; then x and y are the corners furthest out */
         x = (work.view.c[9] + work.view.c[6] + work.view.c[3] + work.view.c[0]) >> 2;
-        fz = (work.view.c[11] + work.view.c[8] + work.view.c[5] + work.view.c[2]) >> 2;
+        y = (work.view.c[10] + work.view.c[7] + work.view.c[4] + work.view.c[1]) >> 2;
+        z = (work.view.c[11] + work.view.c[8] + work.view.c[5] + work.view.c[2]) >> 2;
+        rx = z;
+        ry = 0;
         rz = -x;
-        fy = (work.view.c[10] + work.view.c[7] + work.view.c[4] + work.view.c[1]) >> 2;
-        d = squareRootLarge((rz * rz + fz * fz) >> 4) + 1;
-        y = (fz << 10) / d;
-        ry = 0 / d;
+        fx = x;
+        fy = y;
+        fz = z;
+        d = squareRootLarge((rx * rx + ry * ry + rz * rz) >> 4) + 1;
+        rx = (rx << 10) / d;
+        ry = (ry << 10) / d;
         rz = (rz << 10) / d;
-        d = squareRootLarge((x * x + fy * fy + fz * fz) >> 4) + 1;
-        fx = (x << 10) / d;
+        d = squareRootLarge((fx * fx + fy * fy + fz * fz) >> 4) + 1;
+        fx = (fx << 10) / d;
         fy = (fy << 10) / d;
         fz = (fz << 10) / d;
         ux = (fy * rz - fz * ry) >> 12;
-        x = (fz * y - fx * rz) >> 12;
-        uz = (fx * ry - fy * y) >> 12;
-        work.screen.rot.m[0][0] = y;
+        uy = (fz * rx - fx * rz) >> 12;
+        uz = (fx * ry - fy * rx) >> 12;
+        work.screen.rot.m[0][0] = rx;
         work.screen.rot.m[0][1] = ry;
         work.screen.rot.m[0][2] = rz;
         work.screen.rot.m[1][0] = ux;
-        work.screen.rot.m[1][1] = x;
+        work.screen.rot.m[1][1] = uy;
         work.screen.rot.m[1][2] = uz;
         work.screen.rot.m[2][0] = fx;
         work.screen.rot.m[2][1] = fy;
@@ -728,29 +733,29 @@ void gateView(Object *object, ViewLevel *from, ViewLevel *to)
         work.view.c[9] = gteIR.vx;
         work.view.c[10] = gteIR.vy;
         work.view.c[11] = gteIR.vz;
-        k = 0;
+        x = 0;
         if (abs(work.view.c[3]) > abs(work.view.c[0]))
-            k = 3;
-        if (abs(work.view.c[6]) > abs(work.view.c[k]))
-            k = 6;
-        if (abs(work.view.c[9]) > abs(work.view.c[k]))
-            k = 9;
-        slope = (abs(work.view.c[k + 2]) << 12) / (abs(work.view.c[k]) + 1);
+            x = 3;
+        if (abs(work.view.c[6]) > abs(work.view.c[x]))
+            x = 6;
+        if (abs(work.view.c[9]) > abs(work.view.c[x]))
+            x = 9;
+        slope = (abs(work.view.c[x + 2]) << 12) / (abs(work.view.c[x]) + 1);
         to->slopeX = slope < from->slopeX ? from->slopeX : slope;
-        k = 1;
+        y = 1;
         if (abs(work.view.c[4]) > abs(work.view.c[1]))
-            k = 4;
-        if (abs(work.view.c[7]) > abs(work.view.c[k]))
-            k = 7;
-        if (abs(work.view.c[10]) > abs(work.view.c[k]))
-            k = 10;
-        slope = (abs(work.view.c[k + 1]) << 12) / (abs(work.view.c[k]) + 1);
+            y = 4;
+        if (abs(work.view.c[7]) > abs(work.view.c[y]))
+            y = 7;
+        if (abs(work.view.c[10]) > abs(work.view.c[y]))
+            y = 10;
+        slope = (abs(work.view.c[y + 1]) << 12) / (abs(work.view.c[y]) + 1);
         to->slopeY = slope < from->slopeY ? from->slopeY : slope;
-        work.screen.rot.m[0][0] = y;
+        work.screen.rot.m[0][0] = rx;
         work.screen.rot.m[1][0] = ry;
         work.screen.rot.m[2][0] = rz;
         work.screen.rot.m[0][1] = ux;
-        work.screen.rot.m[1][1] = x;
+        work.screen.rot.m[1][1] = uy;
         work.screen.rot.m[2][1] = uz;
         work.screen.rot.m[0][2] = fx;
         work.screen.rot.m[1][2] = fy;

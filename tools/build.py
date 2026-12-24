@@ -2,7 +2,7 @@
 """Compile and assemble all of src/ and link build/HotWheels.exe, with the tools and libraries of VC6 SP3 and the DirectX 7 SDK.
 
 That it links says nothing about matching: tools/match.py and tools/match_asm.py do."""
-import concurrent.futures as cf, glob, os, re, shutil, subprocess, sys
+import concurrent.futures as cf, glob, os, re, shutil, sys
 import hw, match_asm
 
 OUT = os.path.join(hw.ROOT, 'build')
@@ -26,7 +26,7 @@ def one(src):
 def main():
     os.makedirs(OUT, exist_ok=True)
     src = [f for e in ('c', 'cpp', 'asm') for f in glob.glob(os.path.join(hw.ROOT, 'src', '*.' + e))]
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(min(8, os.cpu_count() or 6)) as ex:
         res = list(ex.map(one, src))
     bad = [e for _, o, e in res if not o]
     if bad:
@@ -35,9 +35,8 @@ def main():
     first = lambda f: min([int(a, 16) for a in re.findall(r'FUNCTION: HOTWHEELS (0x[0-9a-f]+)', open(f, encoding='latin1').read())] or [1 << 32])
     objs = [o for _, o in sorted((first(f), o) for f, o, _ in res)]
     b = os.path.join(hw.COMPILERS['sp3'], 'Bin')
-    env = dict(os.environ, LIB=';'.join(LIB), PATH=b + ';' + os.path.join(hw.VC, 'msvc600_sp6-master', 'Common', 'MSDev98', 'Bin') + ';' + os.environ['PATH'])
-    r = subprocess.run([os.path.join(b, 'LINK.EXE'), '/nologo', '/subsystem:windows', '/machine:ix86', '/incremental:no',
-                        '/map:HotWheels.map', '/out:HotWheels.exe', *map(os.path.basename, objs), *LIBS], env=env, capture_output=True, text=True, cwd=OUT)
+    r = hw.tool(os.path.join(b, 'LINK.EXE'), ['/nologo', '/subsystem:windows', '/machine:ix86', '/incremental:no',
+                '/map:HotWheels.map', '/out:HotWheels.exe', *map(os.path.basename, objs), *LIBS], cwd=OUT, path=[b, hw.MSDEV], LIB=LIB)
     print(r.stdout + r.stderr, end='')
     if r.returncode:
         sys.exit(r.returncode)

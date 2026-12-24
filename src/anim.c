@@ -1103,7 +1103,7 @@ int quatSlerp(int *a, int *b, int *out, int t)
     if (cosine + 0x4000 > 450) {
         if (0x4000 - cosine > 450) {
             s = SquareRoot0(0x10000000 - cosine * cosine);
-            angle = (short)ratan2(s, cosine);
+            angle = ratan2(s, cosine);
             s = isin(angle);
             if (s == 0)
                 s = 1;

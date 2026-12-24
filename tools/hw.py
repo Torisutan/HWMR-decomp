@@ -21,6 +21,7 @@ for _r in ('tools/msvc6.3',):
                 print('ignored %s: c2.dll is not build 8447' % _d, file=sys.stderr)
 # The game calls DirectInputCreate with version 0x0700, the default of the DirectX 7 SDK.
 DX7 = os.path.join(ROOT, 'tools', 'dx7sdk', 'include')
+MSDEV = os.path.join(VC, 'msvc600_sp6-master', 'Common', 'MSDev98', 'Bin')
 FLAGS = ['/nologo', '/c', '/W3', '/Ox', '/Ob2', '/ML']
 # Only files where the exe itself has exception frames (`mov fs:[0], esp`) in functions that `new` a class. The addresses are the evidence.
 EXTRA_FLAGS = {'d3d.cpp': ['/GX'],       # 0x00444d0e, 0x0044552e
@@ -30,6 +31,30 @@ EXTRA_FLAGS = {'d3d.cpp': ['/GX'],       # 0x00444d0e, 0x0044552e
                'screenshot.cpp': ['/GX'],    # 0x0044bb7e
                'shards.cpp': ['/GX'],    # 0x0044c17e
                'trails.cpp': ['/GX']}    # 0x0044d9ee
+
+
+def win(path):
+    """A path as the Microsoft tools want it. Under Wine a leading / would be taken for an option."""
+    return path if os.name == 'nt' else 'Z:' + os.path.abspath(path).replace('/', '\\')
+
+
+def tool(exe, args, cwd=ROOT, path=(), **env):
+    """Run a Microsoft tool: directly on Windows, elsewhere through Wine (own prefix, HW_WINEPREFIX overrides it).
+    path: folders for its DLLs; env: more variables, a list of folders is joined with ';'."""
+    env = {k: ';'.join(map(win, v)) if isinstance(v, list) else v for k, v in env.items()}
+    if os.name == 'nt':
+        cmd, env = [exe, *args], dict(os.environ, PATH=';'.join([*path, os.environ['PATH']]), **env)
+    else:
+        prefix = os.environ.get('HW_WINEPREFIX', os.path.expanduser('~/.cache/hotwheels-wine'))
+        os.makedirs(prefix, exist_ok=True)
+        cmd, env = ['wine', exe, *args], dict(os.environ, WINEPREFIX=prefix, WINEDEBUG='-all', WINEDLLOVERRIDES='mscoree,mshtml=',
+                                             WINEPATH=';'.join(map(win, path)), **env)
+    # into a file, not a pipe: Wine's services inherit a pipe and hold it open long after the tool has ended
+    with tempfile.TemporaryFile('w+', errors='replace') as f:
+        r = subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, cwd=cwd)
+        f.seek(0)
+        r.stdout, r.stderr = f.read(), ''
+    return r
 
 
 class Exe:
@@ -108,12 +133,10 @@ def compile_src(src, cc):
     """Compile one source file; returns the .obj path. Exits with the compiler output on error."""
     vc = COMPILERS[cc]
     out = os.path.join(tempfile.mkdtemp(prefix='hw_'), 'o.obj')
-    env = dict(os.environ, INCLUDE=(DX7 + ';' + os.path.join(vc, 'Include')) if os.path.isdir(DX7)
-               else os.path.join(vc, 'Include') + ';' + os.path.join(VC, 'dx8', 'include'),
-               PATH=os.path.join(vc, 'Bin') + ';'
-               + os.path.join(VC, 'msvc600_sp6-master', 'Common', 'MSDev98', 'Bin') + ';' + os.environ['PATH'])
-    r = subprocess.run([os.path.join(vc, 'Bin', 'CL.EXE'), *FLAGS, *EXTRA_FLAGS.get(os.path.basename(src), []), '/I' + os.path.join(ROOT, 'include'),
-                        '/Fo' + out, src], env=env, capture_output=True, text=True, cwd=ROOT)
+    inc = os.path.join(vc, 'Include')
+    r = tool(os.path.join(vc, 'Bin', 'CL.EXE'), [*FLAGS, *EXTRA_FLAGS.get(os.path.basename(src), []), '/I' + win(os.path.join(ROOT, 'include')),
+             '/Fo' + win(out), win(src)], path=[os.path.join(vc, 'Bin'), MSDEV],
+             INCLUDE=[DX7, inc] if os.path.isdir(DX7) else [inc, os.path.join(VC, 'dx8', 'include')])
     if r.returncode:
         sys.exit('%s (%s): compile failed\n%s%s' % (src, cc, r.stdout, r.stderr))
     warn = [l for l in r.stdout.splitlines() if 'warning' in l]

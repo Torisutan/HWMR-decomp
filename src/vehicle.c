@@ -493,7 +493,7 @@ void carRespawn(int car)
     Gate *gate = cars[car].gate;
     BodyState *state = &BODY(cars[car].body)->state;
     int x, y, z;
-    Vec3 dir;
+    Vec3 middle, dir;
     u_char surface;
 
     while (!(gate->unk4e & 1)) {
@@ -501,10 +501,10 @@ void carRespawn(int car)
         if (!gate)
             gate = firstGate;
     }
-    x = (gate->x1 + gate->x0) >> 1;
-    x <<= 4;
-    z = (gate->z1 + gate->z0) >> 1;
-    z <<= 4;
+    middle.vx = (gate->x1 + gate->x0) >> 1;
+    x = middle.vx << 4;
+    middle.vz = (gate->z1 + gate->z0) >> 1;
+    z = middle.vz << 4;
     y = groundHeight(x, z, 0, &surface) - 24000;
     objectMove(cars[car].body, x, y, z, MOVE_LOCAL);
     dir.vx = (int)-(gate->normalZ * 4096.0);

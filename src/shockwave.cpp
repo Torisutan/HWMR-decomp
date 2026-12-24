@@ -23,12 +23,6 @@ void effectDraw(Object *camera);
 
 extern ScreenEffect *screenEffect;
 
-/* Takes 24 bytes on the stack; what follows the rotation is not used. */
-typedef struct {
-    short m[3][3];
-    short unused[3];
-} WideMatrix;
-
 // GLOBAL: HOTWHEELS 0x00473530
 static bool linesReady;
 // GLOBAL: HOTWHEELS 0x00473534

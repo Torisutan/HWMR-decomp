@@ -78,30 +78,34 @@ int carBump(Car *car, Vec3 *at, int corner, Vec3 *normal)
     BodyState *state = &((Body *)car->body->type)->state;
     int cosX = icos(car->model->coord->angleX) >> 2;
     int sinX = isin(car->model->coord->angleX) >> 2;
-    Vec3 arm, turned, speed;
+    Vec3 arm, spin;
+    int turnedX, turnedY, turnedZ, speedX, speedZ;
     Force force;
     Vec3 place, move, turn;
     int along;
 
+    spin.vx = state->turnSpeed.vx;
+    spin.vy = state->turnSpeed.vy;
+    spin.vz = state->turnSpeed.vz;
     arm.vx = (at->vx >> 2) / 64;
     arm.vy = (at->vy >> 2) / 64;
     arm.vz = (at->vz >> 2) / 64;
-    turned.vx = (state->turnSpeed.vy * arm.vz - state->turnSpeed.vz * arm.vy) >> 12;
-    turned.vy = (state->turnSpeed.vz * arm.vx - state->turnSpeed.vx * arm.vz) >> 12;
-    turned.vz = (state->turnSpeed.vx * arm.vy - state->turnSpeed.vy * arm.vx) >> 12;
-    speed.vx = state->step.vx + turned.vx;
-    speed.vz = state->step.vz + ((turned.vz * cosX - turned.vy * sinX) >> 12);
-    force.dir.vx = normal->vx;
-    force.dir.vy = 0;
-    force.dir.vz = normal->vz;
+    turnedX = (spin.vy * arm.vz - spin.vz * arm.vy) >> 12;
+    turnedY = (spin.vz * arm.vx - spin.vx * arm.vz) >> 12;
+    turnedZ = (spin.vx * arm.vy - spin.vy * arm.vx) >> 12;
+    speedZ = state->step.vz + ((turnedZ * cosX - turnedY * sinX) >> 12);
+    speedX = state->step.vx + turnedX;
     turn.vx = 1;
     turn.vy = 6000;
     turn.vz = 1;
+    force.dir.vx = normal->vx;
+    force.dir.vy = 0;
+    force.dir.vz = normal->vz;
+    force.size = abs(speedX * force.dir.vx + speedZ * force.dir.vz) >> 12;
+    force.size = (force.size * 12000) >> 12;
     move.vx = 2096;
     move.vy = 2096;
     move.vz = 2096;
-    force.size = abs(speed.vx * force.dir.vx + speed.vz * force.dir.vz) >> 12;
-    force.size = (force.size * 12000) >> 12;
     place.vx = at->vx * 2;
     place.vy = at->vy;
     place.vz = at->vz * 3;
@@ -229,21 +233,26 @@ int carsHit(Car *a, Car *b)
     int side, front;
     Box boxA, boxB;
     BodyState *state;
+    int dist;
+    SVECTOR sv;
 
     d.vx = (a->body->coord->pos.vx - b->body->coord->pos.vx) / 16;
     d.vy = (a->body->coord->pos.vy - b->body->coord->pos.vy) / 16;
     d.vz = (a->body->coord->pos.vz - b->body->coord->pos.vz) / 16;
-    gte_ldsv(&d);
+    sv.vx = d.vx;
+    sv.vy = d.vy;
+    sv.vz = d.vz;
+    gte_ldsv(&sv);
     gte_sqr0();
     squares.vx = gteMAC[0];
     squares.vy = gteMAC[1];
     squares.vz = gteMAC[2];
-    length = squareRootInt(squares.vx + squares.vy + squares.vz);
-    if (!length)
-        length = 1;
-    normal.vx = (-d.vx << 12) / length;
-    normal.vy = (-d.vy << 12) / length;
-    normal.vz = (-d.vz << 12) / length;
+    dist = squareRootInt(squares.vx + squares.vy + squares.vz);
+    if (!dist)
+        dist = 1;
+    normal.vx = (-d.vx * 4096) / dist;
+    normal.vy = (-d.vy * 4096) / dist;
+    normal.vz = (-d.vz * 4096) / dist;
     state = &((Body *)a->body->type)->state;
     side = (state->unkf4[0].vx * normal.vx + state->unkf4[0].vy * normal.vy + state->unkf4[0].vz * normal.vz) >> 12;
     front = (state->unkf4[1].vx * normal.vx + state->unkf4[1].vy * normal.vy + state->unkf4[1].vz * normal.vz) >> 12;
@@ -276,18 +285,20 @@ int carsHit(Car *a, Car *b)
     v.vy = (normal.vy * length) >> 12;
     v.vz = (normal.vz * length) >> 12;
     state = &((Body *)a->body->type)->state;
-    gteIR.vx = state->step.vx >> 4;
-    gteIR.vy = state->step.vy >> 4;
-    gteIR.vz = state->step.vz >> 4;
+    sv.vx = state->step.vx >> 4;
+    sv.vy = state->step.vy >> 4;
+    sv.vz = state->step.vz >> 4;
+    gte_ldsv(&sv);
     gte_sqr0();
     squares.vx = gteMAC[0];
     squares.vy = gteMAC[1];
     squares.vz = gteMAC[2];
     speedA = squareRootInt(squares.vx + squares.vy + squares.vz);
     state = &((Body *)b->body->type)->state;
-    gteIR.vx = state->step.vx >> 4;
-    gteIR.vy = state->step.vy >> 4;
-    gteIR.vz = state->step.vz >> 4;
+    sv.vx = state->step.vx >> 4;
+    sv.vy = state->step.vy >> 4;
+    sv.vz = state->step.vz >> 4;
+    gte_ldsv(&sv);
     gte_sqr0();
     squares.vx = gteMAC[0];
     squares.vy = gteMAC[1];
@@ -357,13 +368,17 @@ int carsHit(Car *a, Car *b)
     a->unk3d3 = 5;
     matrixTranspose(&b->body->coord->rot, &m);
     gte_SetRotMatrix(&m);
-    gteIR.vx = -normal.vx;
-    gteIR.vy = -normal.vy;
-    gteIR.vz = -normal.vz;
+    sv.vx = -normal.vx;
+    sv.vy = -normal.vy;
+    sv.vz = -normal.vz;
+    gte_ldsv(&sv);
     gte_rtir();
-    place.vx = ((gteMAC[0] * radiusB) << 4) >> 12;
-    place.vy = ((gteMAC[1] * radiusB) << 4) >> 12;
-    place.vz = ((gteMAC[2] * radiusB) << 4) >> 12;
+    v.vx = gteMAC[0];
+    v.vy = gteMAC[1];
+    v.vz = gteMAC[2];
+    place.vx = ((v.vx * radiusB) << 4) >> 12;
+    place.vy = ((v.vy * radiusB) << 4) >> 12;
+    place.vz = ((v.vz * radiusB) << 4) >> 12;
     force.size = (crashFactors[a->kind] * length) >> 12;
     if (force.size > TOO_HARD) {
         force.size *= 3;
@@ -521,10 +536,9 @@ char boxSide1(int x, int z, Box *box)
 int groundDent(Car *car, int unused, Vec3 *at, PhysicsPoly *poly, int factor, short vert)
 {
     Vec3 arm, turning, speed;
-    DynVert *dyn;
     SVECTOR *vertex;
     int level;
-    int depth, limit, length, i;
+    int depth, limit, top, length, i;
 
     arm.vx = at->vx - car->body->coord->pos.vx;
     arm.vy = at->vy - car->body->coord->pos.vy;
@@ -543,13 +557,13 @@ int groundDent(Car *car, int unused, Vec3 *at, PhysicsPoly *poly, int factor, sh
             vertex = dynVerts[physicsVerts[vert].dynamic].vertex;
             level = dynVerts[physicsVerts[vert].dynamic].y;
             limit = dynVerts[physicsVerts[vert].dynamic].dynamic << 2;
-            limit = limit << 4;
             depth += ((0x1000 - surfaceFactors[(poly->surface & 0x3f) - 1]) * depth) >> 12;
             physicsVerts[vert].y += depth;
             vertex->vy += depth / 16;
-            if (physicsVerts[vert].y > limit + level) {
-                vertex->vy -= (physicsVerts[vert].y - limit - level) / 16;
-                physicsVerts[vert].y = limit + level;
+            top = limit << 4;
+            if (physicsVerts[vert].y > top + level) {
+                vertex->vy -= (physicsVerts[vert].y - top - level) / 16;
+                physicsVerts[vert].y = top + level;
             }
             for (i = 0; i < physicsData->polyCount; i++) {
                 if (physicsPolys[i].dynamic && (physicsPolys[i].verts[0] == vert || physicsPolys[i].verts[1] == vert || physicsPolys[i].verts[2] == vert)) {

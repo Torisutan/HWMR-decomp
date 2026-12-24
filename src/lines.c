@@ -46,7 +46,8 @@ int flatY = 128;
 int lineDraw(Vec3 *from, Vec3 *to, Object *camera, char r, char g, char b)
 {
     Camera *view = CAMERA(camera);
-    Matrix33 inverse, rot;
+    WideMatrix inverse;
+    Matrix33 rot;
     Matrix33 *m;
     SVECTOR in;
     SVECTOR s0, s1;
@@ -72,7 +73,8 @@ int lineDraw(Vec3 *from, Vec3 *to, Object *camera, char r, char g, char b)
 int triangleDraw(Vec3 *p0, Vec3 *p1, Vec3 *p2, Object *camera, char r, char g, char b)
 {
     Camera *view = CAMERA(camera);
-    Matrix33 inverse, rot;
+    WideMatrix inverse;
+    Matrix33 rot;
     Matrix33 *m;
     SVECTOR in;
     SVECTOR s0, s1, s2;

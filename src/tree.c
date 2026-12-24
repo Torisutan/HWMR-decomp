@@ -1091,12 +1091,23 @@ int objectAttach(Object *object, Object *parent, short mode)
     int x, y, z;
 
     if (object && parent) {
-        coord = (Coord *)object;
-        if (!(object->kind & 0x80))
-            coord = object->coord;
-        parentCoord = (Coord *)parent;
-        if (!(parent->kind & 0x80))
-            parentCoord = parent->coord;
+        if (object->kind & 0x80) {                  /* a Coord may be given in place of its object */
+            if (parent->kind & 0x80) {
+                coord = (Coord *)object;
+                parentCoord = (Coord *)parent;
+            } else {
+                coord = (Coord *)object;
+                parentCoord = parent->coord;
+            }
+        } else {
+            if (parent->kind & 0x80) {
+                coord = object->coord;
+                parentCoord = (Coord *)parent;
+            } else {
+                coord = object->coord;
+                parentCoord = parent->coord;
+            }
+        }
         owner = coord->owner;
         parentOwner = parentCoord->owner;
         if ((owner->kind ^ parentOwner->kind) & 0x40) {

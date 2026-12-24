@@ -348,7 +348,7 @@ void raceHud(Object *camera, CameraCall *call, char event)
    registers of playerMark. */
 static void viewSet(Camera *view, Coord *coord)
 {
-    Matrix33 m;
+    WideMatrix m;
 
     gte_TransposeMatrix(&coord->rot, &m);
     gteH = view->unk0c;
@@ -954,7 +954,7 @@ static float lookSide[2] = { 1.0f, 1.0f };
 void chaseCamera(Object *camera, CameraCall *call, char event)
 {
     Car *car;
-    Object *a, *b, *c, *model;
+    Object *a, *b, *c, *from, *to, *look, *model;
     Gate *gate;
     double dirZ, dirX, along, length, facing;
     float side, lift, slow, fast;
@@ -964,15 +964,15 @@ void chaseCamera(Object *camera, CameraCall *call, char event)
     case CALL_ADD:
         car = (Car *)call->data;
         model = car->model;
-        a = objectCreate(0x24, 100, 0, 0, model->root->owner);
-        b = objectCreate(0x24, 100, 0, 0, model->root->owner);
-        c = objectCreate(0x24, 100, 0, 0, model->root->owner);
-        c = objectCopy((Object *)startCalls[car->index]->work[2]);
-        objectMove(a, startObject->coord->pos.vx, startObject->coord->pos.vy, startObject->coord->pos.vz, MOVE_LOCAL);
-        objectMove(b, startObject->coord->pos.vx, startObject->coord->pos.vy, startObject->coord->pos.vz, MOVE_LOCAL);
-        call->work[0] = (int)a;
-        call->work[1] = (int)b;
-        call->work[2] = (int)c;
+        from = objectCreate(0x24, 100, 0, 0, model->root->owner);
+        to = objectCreate(0x24, 100, 0, 0, model->root->owner);
+        look = objectCreate(0x24, 100, 0, 0, model->root->owner);
+        look = objectCopy((Object *)startCalls[car->index]->work[2]);
+        objectMove(from, startObject->coord->pos.vx, startObject->coord->pos.vy, startObject->coord->pos.vz, MOVE_LOCAL);
+        objectMove(to, startObject->coord->pos.vx, startObject->coord->pos.vy, startObject->coord->pos.vz, MOVE_LOCAL);
+        call->work[0] = (int)from;
+        call->work[1] = (int)to;
+        call->work[2] = (int)look;
         call->work[3] = 0;
         call->work[4] = 0;
         break;
@@ -982,12 +982,12 @@ void chaseCamera(Object *camera, CameraCall *call, char event)
         b = (Object *)call->work[1];
         c = (Object *)call->work[2];
         model = car->model;
-        gate = car->gate;
         dirX = -model->coord->rot.m[0][2] / 4096.0;
         dirZ = -model->coord->rot.m[2][2] / 4096.0;
         length = sqrt(dirX * dirX + dirZ * dirZ);
         dirX = dirX / length;
         dirZ = dirZ / length;
+        gate = car->gate;
         along = dirZ * gate->normalZ + dirX * gate->normalX;
         if (hiddenStars.inside[(short)car->index] == 1) {
             behind = 1987;
@@ -1012,21 +1012,21 @@ void chaseCamera(Object *camera, CameraCall *call, char event)
             lift = (side + 1.0) * height * 0.5;
         }
         if (!hiddenStars.inside[(short)car->index] && (car->unk1a4 == 2 || car->unk1a4 == 1)) {
-            objectMove(a, (int)(model->coord->pos.vx - behind * dirX), model->coord->pos.vy - height, (int)(model->coord->pos.vz - behind * dirZ), MOVE_LOCAL);
-            objectMove(b, (int)(model->coord->pos.vx + ahead * dirX), model->coord->pos.vy - 200, (int)(model->coord->pos.vz + ahead * dirZ), MOVE_LOCAL);
+            objectMove(a, (int)(model->coord->pos.vx - (behind * dirX)), model->coord->pos.vy - height, (int)(model->coord->pos.vz - (behind * dirZ)), MOVE_LOCAL);
+            objectMove(b, (int)(model->coord->pos.vx + (ahead * dirX)), model->coord->pos.vy - 200, (int)(model->coord->pos.vz + (ahead * dirZ)), MOVE_LOCAL);
         } else {
             if (hiddenStars.inside[(short)car->index] == 1)
-                objectMove(a, (int)(model->coord->pos.vx + behind * dirX), model->coord->pos.vy - 2000, (int)(model->coord->pos.vz + behind * dirZ), MOVE_LOCAL);
+                objectMove(a, (int)(model->coord->pos.vx + (behind * dirX)), model->coord->pos.vy - 2000, (int)(model->coord->pos.vz + (behind * dirZ)), MOVE_LOCAL);
             else if (car->fallen)
-                objectMove(a, (int)(model->coord->pos.vx + behind * dirX), model->coord->pos.vy - car->blastTimes[0] / 150 - height,
-                           (int)(model->coord->pos.vz + behind * dirZ), MOVE_LOCAL);
+                objectMove(a, (int)(model->coord->pos.vx + (behind * dirX)), model->coord->pos.vy - car->blastTimes[0] / 150 - height,
+                           (int)(model->coord->pos.vz + (behind * dirZ)), MOVE_LOCAL);
             else if (car->unk06c == 2)
-                objectMove(a, (int)(model->coord->pos.vx + behind * dirX), (int)(model->coord->pos.vy - car->blastTimes[0] / 150 - height * 1.2),
-                           (int)(model->coord->pos.vz + behind * dirZ), MOVE_LOCAL);
+                objectMove(a, (int)(model->coord->pos.vx + (behind * dirX)), (int)(model->coord->pos.vy - car->blastTimes[0] / 150 - height * 1.2),
+                           (int)(model->coord->pos.vz + (behind * dirZ)), MOVE_LOCAL);
             else
-                objectMove(a, (int)(model->coord->pos.vx + behind * dirX), (int)(model->coord->pos.vy - (height + lift)),
-                           (int)(model->coord->pos.vz + behind * dirZ), MOVE_LOCAL);
-            objectMove(b, (int)(model->coord->pos.vx - ahead * dirX), model->coord->pos.vy - 200, (int)(model->coord->pos.vz - ahead * dirZ), MOVE_LOCAL);
+                objectMove(a, (int)(model->coord->pos.vx + (behind * dirX)), (int)(model->coord->pos.vy - (height + lift)),
+                           (int)(model->coord->pos.vz + (behind * dirZ)), MOVE_LOCAL);
+            objectMove(b, (int)(model->coord->pos.vx - (ahead * dirX)), model->coord->pos.vy - 200, (int)(model->coord->pos.vz - (ahead * dirZ)), MOVE_LOCAL);
         }
         slow = 0.0f;
         fast = 0.0f;
@@ -1304,7 +1304,8 @@ void gaugeDraw(Object *camera, Car *car)
             full = 1.0 - car->unk064 / -61440.0f;
         break;
     }
-    h = (int)((float)(barParts[hudLayout].v1 - barParts[hudLayout].v0) * (1.0 - full));
+    full = 1.0 - full;
+    h = (int)((barParts[hudLayout].v1 - barParts[hudLayout].v0) * full);
     if (car->unk05a && gaugeTime <= 0x7800 && car->unk06c == 1)
         hudDraw(camera, hudTexture, PART(fullParts[hudLayout]), fullX[hudLayout] + CAMERA(camera)->x1 - gaugeX,
                 fullY[hudLayout] + CAMERA(camera)->y1 - gaugeY, 1);

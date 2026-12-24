@@ -67,29 +67,28 @@ int bodyPush(Object *object, Force *force, Vec3 *place, char kind, int damping, 
     char flipped = 0;
     Vec3 at;            /* the place, turned; then how the body moves */
     Vec3 turning;
-    int dirX, dirY, dirZ;
-    int x, y, z;
+    Vec3 p, dir;
     int alongX, alongZ, height;
     int i;
 
     if (abs(coord->angleX / 182) > 90)
         flipped = 1;
-    x = place->vx;
-    y = place->vy;
-    z = place->vz;
-    at.vx = (x * cosZ - y * sinZ) >> 12;
-    at.vy = (y * cosZ + x * sinZ) >> 12;
+    p.vx = place->vx;
+    p.vy = place->vy;
+    at.vx = (p.vx * cosZ - p.vy * sinZ) >> 12;
+    at.vy = (p.vy * cosZ + p.vx * sinZ) >> 12;
+    p.vz = place->vz;
     height = at.vy;
-    at.vy = (height * cosX + z * sinX) >> 12;
-    at.vz = (z * cosX - height * sinX) >> 12;
-    dirX = force->dir.vx;
-    dirY = force->dir.vy;
-    dirZ = force->dir.vz;
-    alongZ = (dirZ * cosY - dirX * sinY) >> 12;
-    alongX = (dirZ * sinY + dirX * cosY) >> 12;
-    turning.vx = (alongZ * at.vy - dirY * at.vz) >> 6;
+    at.vy = (p.vz * sinX + height * cosX) >> 12;
+    at.vz = (p.vz * cosX - height * sinX) >> 12;
+    dir.vx = force->dir.vx;
+    dir.vy = force->dir.vy;
+    dir.vz = force->dir.vz;
+    alongZ = (dir.vz * cosY - dir.vx * sinY) >> 12;
+    alongX = (dir.vz * sinY + dir.vx * cosY) >> 12;
+    turning.vx = (alongZ * at.vy - dir.vy * at.vz) >> 6;
     turning.vy = (alongX * at.vz - alongZ * at.vx) >> 6;
-    turning.vz = (dirY * at.vx - alongX * at.vy) >> 6;
+    turning.vz = (dir.vy * at.vx - alongX * at.vy) >> 6;
     if (flipped)
         turning.vz = -turning.vz;
     turning.vz = (force->size * turning.vz) >> 14;
@@ -97,12 +96,12 @@ int bodyPush(Object *object, Force *force, Vec3 *place, char kind, int damping, 
     turning.vy = (force->size * turning.vy) >> 14;
     if (kind == 0x40) {
         at.vx = 0;
-        at.vy = force->size * dirY / 4096;
+        at.vy = force->size * force->dir.vy / 4096;
         at.vz = 0;
     } else {
-        at.vx = force->size * dirX / 4096;
-        at.vy = force->size * dirY / 4096;
-        at.vz = force->size * dirZ / 4096;
+        at.vx = force->size * force->dir.vx / 4096;
+        at.vy = force->size * force->dir.vy / 4096;
+        at.vz = force->size * force->dir.vz / 4096;
     }
     for (i = 0; i < BODY_CONTACTS; i++) {
         if (body->contacts[i].state == CONTACT_FREE) {
@@ -1418,6 +1417,7 @@ int bodyTurnSpeed(Object *object, Vec3 *place, Vec3 *speed)
     BodyState *state = &((Body *)object->type)->state;
     Vec3 turn, arm, way;
     int sinX, cosX;
+    int x, y, z;
     int i;
 
     turn.vx = state->turnSpeed.vx;
@@ -1436,9 +1436,12 @@ int bodyTurnSpeed(Object *object, Vec3 *place, Vec3 *speed)
     arm.vx = place->vx / 64;
     arm.vy = place->vy / 64;
     arm.vz = place->vz / 64;
-    speed->vx = (turn.vy * arm.vz - turn.vz * arm.vy) >> 12;
-    way.vy = (turn.vz * arm.vx - turn.vx * arm.vz) >> 12;
-    way.vz = (turn.vx * arm.vy - turn.vy * arm.vx) >> 12;
+    x = turn.vy * arm.vz - turn.vz * arm.vy;
+    speed->vx = x >> 12;
+    y = turn.vz * arm.vx - turn.vx * arm.vz;
+    way.vy = y >> 12;
+    z = turn.vx * arm.vy - turn.vy * arm.vx;
+    way.vz = z >> 12;
     arm.vz = (way.vz * cosX - way.vy * sinX) >> 12;
     speed->vz = arm.vz;
     arm.vy = (way.vz * sinX + way.vy * cosX) >> 12;

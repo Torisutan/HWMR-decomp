@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 extern short *sinTable;
-int ratan2(int y, int x);      /* 0x10000 is a full turn */
+short ratan2(int y, int x);    /* 0x10000 is a full turn */
 int SquareRoot0(int n);
 int squareRootSmall(int n);
 int squareRootInt(int n);
