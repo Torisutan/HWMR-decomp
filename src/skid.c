@@ -68,20 +68,20 @@ Object *skidAdd(Object *object, int x, int y, int z, double dirX, double dirZ)
         dirZ *= scale;
         if ((distance >= 300 * 300 || !(skid->dirX * dirX + skid->dirZ * dirZ > 0.9)) && !skid->empty) {
             skidStart(object, x, y + height, z, dirX, dirZ);
-            return object;
-        }
-        skid->empty = 0;
-        skid->corners[2].vx = (short)(x - object->coord->pos.vx - skid->dirZ * 20.0f);
-        skid->corners[2].vy = y - object->coord->pos.vy;
-        skid->corners[2].vz = (short)(z - object->coord->pos.vz + skid->dirX * 20.0f);
-        skid->corners[3].vx = (short)(x - object->coord->pos.vx + skid->dirZ * 20.0f);
-        skid->corners[3].vy = y - object->coord->pos.vy;
-        skid->corners[3].vz = (short)(z - object->coord->pos.vz - skid->dirX * 20.0f);
-        skid->length = (int)sqrt(distance);
-        object->radius = 0;
-        while (skid) {
-            object->radius += skid->length;
-            skid = skid->next;
+        } else {
+            skid->empty = 0;
+            skid->corners[2].vx = (short)(x - object->coord->pos.vx - skid->dirZ * 20.0f);
+            skid->corners[2].vy = y - object->coord->pos.vy;
+            skid->corners[2].vz = (short)(z - object->coord->pos.vz + skid->dirX * 20.0f);
+            skid->corners[3].vx = (short)(x - object->coord->pos.vx + skid->dirZ * 20.0f);
+            skid->corners[3].vy = y - object->coord->pos.vy;
+            skid->corners[3].vz = (short)(z - object->coord->pos.vz - skid->dirX * 20.0f);
+            skid->length = (int)sqrt(distance);
+            object->radius = 0;
+            while (skid) {
+                object->radius += skid->length;
+                skid = skid->next;
+            }
         }
     } else {
         object = skidObjects[skidNext++];

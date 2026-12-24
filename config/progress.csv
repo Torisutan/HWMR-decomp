@@ -594,7 +594,7 @@ address,name,file,bytes,identical
 00448520,debugClose,src/debug.c,16,1
 00448530,debugTime,src/debug.c,16,1
 00448540,skidInit,src/skid.c,224,1
-00448620,skidAdd,src/skid.c,688,0
+00448620,skidAdd,src/skid.c,688,1
 004488d0,skidStart,src/skid.c,304,1
 00448a00,skidAlloc,src/skid.c,144,1
 00448a90,skidsDraw,src/skid.c,1616,1
