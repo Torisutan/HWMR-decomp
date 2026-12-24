@@ -263,15 +263,18 @@ void raceHud(Object *camera, CameraCall *call, char event)
 
         lap = car->lap < lapCount ? car->lap + 1 : lapCount;
         for (i = 0; i < lapCount; i++) {
-            if (i == lap - 1) {
+            if (i == lap - 1)
                 state = 2;
+            else if (i < lap)
+                state = 1;
+            else
+                state = 0;
+            if (state == 2) {
                 lapTime[car->index] += unk468f90;
                 if (lapTime[car->index] > 0x14000)
                     lapTime[car->index] = 0;
                 if (lapTime[car->index] > 0xa000)
                     state = 1;
-            } else {
-                state = i < lap;
             }
             hudDraw(camera, hudTexture, PART(lapParts[hudLayout][state]), lapParts[hudLayout][state].u0 - lapParts[hudLayout][state].u1 + x1,
                     (lapParts[hudLayout][state].v1 - lapParts[hudLayout][state].v0 + 1) * i, 1);

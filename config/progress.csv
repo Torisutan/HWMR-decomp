@@ -140,7 +140,7 @@ address,name,file,bytes,identical
 00412c90,padsDrive,src/game.cpp,352,1
 00412df0,clockStep,src/game.cpp,336,0
 00412f40,blastCamera,src/race.cpp,208,1
-00413010,raceHud,src/race.cpp,2352,0
+00413010,raceHud,src/race.cpp,2352,1
 00413940,playerMark,src/race.cpp,1040,1
 00413d50,timesShow,src/race.cpp,1792,1
 00414450,placesShow,src/race.cpp,1568,1
