@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **86.4 %** of the written code bytes `#########################.....`  
-Byte-identical: **95.9 %** of the written functions `############################..`
+Byte-identical: **86.8 %** of the written code bytes `##########################....`  
+Byte-identical: **96.1 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 685 (95.9 %) | 281,540 (86.4 %) |
-| Written, not yet byte-identical | 29 | 44,288 |
+| Byte-identical with the original | 686 (96.1 %) | 282,964 (86.8 %) |
+| Written, not yet byte-identical | 28 | 42,864 |
 | **Written in total** | **714** | **325,828** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -95,7 +95,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/shards.cpp` | 9/9 | 100.0 % |
 | `src/shockwave.cpp` | 12/16 | 32.6 % |
 | `src/skid.c` | 5/6 | 77.4 % |
-| `src/sound.cpp` | 16/18 | 45.1 % |
+| `src/sound.cpp` | 17/18 | 88.3 % |
 | `src/span.asm` | 6/6 | 100.0 % |
 | `src/stars.cpp` | 13/13 | 100.0 % |
 | `src/syserr.cpp` | 1/1 | 100.0 % |

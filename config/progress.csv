@@ -678,7 +678,7 @@ address,name,file,bytes,identical
 0044f2d0,SoundPlayer::StopAll,src/sound.cpp,192,1
 0044f390,SoundPlayer::Free,src/sound.cpp,80,1
 0044f3e0,SoundPlayer::Exit,src/sound.cpp,32,1
-0044f400,SoundPlayer::Step,src/sound.cpp,1424,0
+0044f400,SoundPlayer::Step,src/sound.cpp,1424,1
 0044f990,SoundPlayer::Stop,src/sound.cpp,64,1
 0044f9d0,soundPlay,src/sound.cpp,48,1
 0044fa00,SoundPlayer::Play,src/sound.cpp,384,0

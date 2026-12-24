@@ -204,17 +204,16 @@ void SoundPlayer::Step(short most, Object *camera, Object *camera2)
     }
     if (camera || camera2) {
         for (i = 0; i < count; i++) {
-            sound = list[i];
-            if (!sound || !sound->source)
+            if (!list[i] || !list[i]->source)
                 continue;
             volume = SILENT;
             volume2 = SILENT;
             x = 0;
             x2 = 0;
             if (camera) {
-                d.vx = sound->source->coord->pos.vx - camera->coord->pos.vx;
-                d.vy = sound->source->coord->pos.vy - camera->coord->pos.vy;
-                d.vz = sound->source->coord->pos.vz - camera->coord->pos.vz;
+                d.vx = list[i]->source->coord->pos.vx - camera->coord->pos.vx;
+                d.vy = list[i]->source->coord->pos.vy - camera->coord->pos.vy;
+                d.vz = list[i]->source->coord->pos.vz - camera->coord->pos.vz;
                 px = (views[0][0][0] * d.vx + views[0][0][1] * d.vy + views[0][0][2] * d.vz) >> 14;
                 y = (views[0][1][0] * d.vx + views[0][1][1] * d.vy + views[0][1][2] * d.vz) >> 14;
                 z = (views[0][2][0] * d.vx + views[0][2][1] * d.vy + views[0][2][2] * d.vz) >> 14;
@@ -226,9 +225,9 @@ void SoundPlayer::Step(short most, Object *camera, Object *camera2)
                 x = px;
             }
             if (camera2) {
-                d.vx = sound->source->coord->pos.vx - camera2->coord->pos.vx;
-                d.vy = sound->source->coord->pos.vy - camera2->coord->pos.vy;
-                d.vz = sound->source->coord->pos.vz - camera2->coord->pos.vz;
+                d.vx = list[i]->source->coord->pos.vx - camera2->coord->pos.vx;
+                d.vy = list[i]->source->coord->pos.vy - camera2->coord->pos.vy;
+                d.vz = list[i]->source->coord->pos.vz - camera2->coord->pos.vz;
                 px = (views[1][0][0] * d.vx + views[1][0][1] * d.vy + views[1][0][2] * d.vz) >> 14;
                 y = (views[1][1][0] * d.vx + views[1][1][1] * d.vy + views[1][1][2] * d.vz) >> 14;
                 z = (views[1][2][0] * d.vx + views[1][2][1] * d.vy + views[1][2][2] * d.vz) >> 14;
@@ -240,9 +239,9 @@ void SoundPlayer::Step(short most, Object *camera, Object *camera2)
                 x2 = px;
             }
             if (volume > volume2)
-                sound->heard = sound->volume / 2 + volume;
+                list[i]->heard = list[i]->volume / 2 + volume;
             else
-                sound->heard = sound->volume / 2 + volume2;
+                list[i]->heard = list[i]->volume / 2 + volume2;
             if (list[i]->heard < SILENT)
                 list[i]->heard = SILENT;
             if (list[i]->heard > 0)

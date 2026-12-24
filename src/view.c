@@ -437,7 +437,7 @@ void gateView(Object *object, ViewLevel *from, ViewLevel *to)
         union { short c[12]; Matrix33 rot; } view;          /* the corners as seen by the view, 3 shorts each */
         union { SVECTOR q[4]; Matrix33 rot; } screen;       /* the corners on the screen */
     } work;
-    int x, y, z, rx, ry, rz, ux, uy, uz, fx, fy, fz, xx, yy, zz, d;      /* right, up, forward */
+    int x, y, z, rx, ry, rz, ux, uy, uz, fx, fy, fz, d;      /* right, up, forward */
     int left, top, i, k, depth, flag, flag2;
     int slope;
 
@@ -791,21 +791,18 @@ void gateView(Object *object, ViewLevel *from, ViewLevel *to)
         x = -object->coord->rot.m[0][2];
         y = -object->coord->rot.m[1][2];
         z = -object->coord->rot.m[2][2];
-        zz = z * z;
-        yy = y * y;
-        xx = x * x;
-        d = (xx + yy + zz) >> 12;
+        d = (x * x + y * y + z * z) >> 12;
         if (!d)
             d = 1;
-        next->rot.m[0][0] = 0x1000 - ((xx / d) << 1);
+        next->rot.m[0][0] = 0x1000 - ((x * x / d) << 1);
         next->rot.m[0][1] = -((x * y / d) << 1);
         next->rot.m[0][2] = -((x * z / d) << 1);
         next->rot.m[1][0] = next->rot.m[0][1];
-        next->rot.m[1][1] = 0x1000 - ((yy / d) << 1);
+        next->rot.m[1][1] = 0x1000 - ((y * y / d) << 1);
         next->rot.m[1][2] = -((y * z / d) << 1);
         next->rot.m[2][0] = next->rot.m[0][2];
         next->rot.m[2][1] = next->rot.m[1][2];
-        next->rot.m[2][2] = 0x1000 - ((zz / d) << 1);
+        next->rot.m[2][2] = 0x1000 - ((z * z / d) << 1);
         next->pos.vx = object->coord->pos.vx;
         next->pos.vy = object->coord->pos.vy;
         next->pos.vz = object->coord->pos.vz;
