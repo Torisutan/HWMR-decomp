@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **85.2 %** of the written code bytes `#########################.....`  
-Byte-identical: **95.5 %** of the written functions `############################..`
+Byte-identical: **85.3 %** of the written code bytes `#########################.....`  
+Byte-identical: **95.7 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 682 (95.5 %) | 277,444 (85.2 %) |
-| Written, not yet byte-identical | 32 | 48,384 |
+| Byte-identical with the original | 683 (95.7 %) | 278,068 (85.3 %) |
+| Written, not yet byte-identical | 31 | 47,760 |
 | **Written in total** | **714** | **325,828** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -99,7 +99,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/span.asm` | 6/6 | 100.0 % |
 | `src/stars.cpp` | 13/13 | 100.0 % |
 | `src/syserr.cpp` | 1/1 | 100.0 % |
-| `src/text.c` | 10/11 | 72.9 % |
+| `src/text.c` | 11/11 | 100.0 % |
 | `src/texture.cpp` | 16/17 | 89.5 % |
 | `src/title.cpp` | 3/3 | 100.0 % |
 | `src/trails.cpp` | 12/12 | 100.0 % |
