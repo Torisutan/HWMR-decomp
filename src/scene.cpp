@@ -38,7 +38,6 @@ void sceneSort(void)
     Vec3 camera;
     int kind;
     int flags;
-    int mode;
     Vec3 d;
     u_short i;
 
@@ -132,11 +131,11 @@ void sceneSort(void)
         }
         if (kind == 1) {
             item->objectRot = &coord->rot;
-            mode = mesh->coordMask & coord->flags;
-            if (mode) {
-                if (mode == 1)
+            flags = mesh->coordMask & coord->flags;
+            if (flags) {
+                if (flags == 1)
                     item->flags |= 4;
-                else if (mode == 2) {
+                else if (flags == 2) {
                     gte_ldclmv(&coord->rot2, 0);
                     gte_rtir();
                     gte_stclmv(&item->rot, 0);
@@ -146,7 +145,7 @@ void sceneSort(void)
                     gte_ldclmv(&coord->rot2, 2);
                     gte_rtir();
                     gte_stclmv(&item->rot, 2);
-                } else if (mode == 4) {
+                } else if (flags == 4) {
                     copyMatrix(&item->rot, &cameraRot);
                 }
             } else {

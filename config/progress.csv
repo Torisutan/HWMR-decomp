@@ -24,7 +24,7 @@ address,name,file,bytes,identical
 00403420,quatSlerp,src/anim.c,992,1
 00403800,sceneRender,src/render.cpp,1200,1
 00403cb0,lodSelect,src/lod.cpp,128,1
-00403d30,sceneSort,src/scene.cpp,1552,0
+00403d30,sceneSort,src/scene.cpp,1552,1
 00404340,renderInit,src/texture.cpp,496,1
 00404530,renderExit,src/texture.cpp,304,1
 00404660,screenModeGet,src/texture.cpp,160,1

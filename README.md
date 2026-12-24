@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **85.9 %** of the written code bytes `#########################.....`  
-Byte-identical: **95.8 %** of the written functions `############################..`
+Byte-identical: **86.4 %** of the written code bytes `#########################.....`  
+Byte-identical: **95.9 %** of the written functions `############################..`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 684 (95.8 %) | 279,988 (85.9 %) |
-| Written, not yet byte-identical | 30 | 45,840 |
+| Byte-identical with the original | 685 (95.9 %) | 281,540 (86.4 %) |
+| Written, not yet byte-identical | 29 | 44,288 |
 | **Written in total** | **714** | **325,828** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -88,7 +88,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 | `src/records.cpp` | 8/8 | 100.0 % |
 | `src/render.cpp` | 1/1 | 100.0 % |
 | `src/root.c` | 2/2 | 100.0 % |
-| `src/scene.cpp` | 0/1 | 0.0 % |
+| `src/scene.cpp` | 1/1 | 100.0 % |
 | `src/screenshot.cpp` | 5/6 | 76.5 % |
 | `src/shadow.c` | 8/9 | 89.9 % |
 | `src/shape.c` | 25/25 | 100.0 % |
