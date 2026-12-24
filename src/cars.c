@@ -249,9 +249,12 @@ int wheelMove0(Car *car)
         z = (turned.vz * cosX - turned.vy * sinX) >> 12;
         turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
         turned.vz = z;
-        speed.vx = state->step.vx + turned.vx;
-        speed.vy = state->step.vy + turned.vy;
-        speed.vz = state->step.vz + turned.vz;
+        speed.vy = turned.vy;
+        speed.vz = turned.vz;
+        speed.vx = turned.vx;
+        speed.vx += state->step.vx;
+        speed.vy += state->step.vy;
+        speed.vz += state->step.vz;
         towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
@@ -386,9 +389,12 @@ int wheelMove1(Car *car)
         z = (turned.vz * cosX - turned.vy * sinX) >> 12;
         turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
         turned.vz = z;
-        speed.vx = state->step.vx + turned.vx;
-        speed.vy = state->step.vy + turned.vy;
-        speed.vz = state->step.vz + turned.vz;
+        speed.vy = turned.vy;
+        speed.vz = turned.vz;
+        speed.vx = turned.vx;
+        speed.vx += state->step.vx;
+        speed.vy += state->step.vy;
+        speed.vz += state->step.vz;
         towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
@@ -496,7 +502,7 @@ int wheelMove2(Car *car)
 {
     Body *wheel = (Body *)car->wheels[2]->type;
     BodyState *state = &((Body *)car->body->type)->state;
-    Vec3 turning, arm, turned, speed, along, side, pos;
+    Vec3 turning, arm, turned, rolled, speed, along, side, pos;
     Vec3 vert;                              /* first the part of the speed along the normal */
     short angle = car->model->coord->angleX;
     int cosX = icos(angle) >> 2;
@@ -520,12 +526,15 @@ int wheelMove2(Car *car)
         turned.vx = (turning.vy * arm.vz - turning.vz * arm.vy) >> 12;
         turned.vy = (turning.vz * arm.vx - turning.vx * arm.vz) >> 12;
         turned.vz = (turning.vx * arm.vy - turning.vy * arm.vx) >> 12;
-        z = (turned.vz * cosX - turned.vy * sinX) >> 12;
-        turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
-        turned.vz = z;
-        speed.vx = state->step.vx + turned.vx;
-        speed.vy = state->step.vy + turned.vy;
-        speed.vz = state->step.vz + turned.vz;
+        rolled.vz = (turned.vz * cosX - turned.vy * sinX) >> 12;
+        rolled.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
+        rolled.vx = turned.vx;
+        speed.vy = rolled.vy;
+        speed.vz = rolled.vz;
+        speed.vx = rolled.vx;
+        speed.vx += state->step.vx;
+        speed.vy += state->step.vy;
+        speed.vz += state->step.vz;
         towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;
@@ -633,7 +642,7 @@ int wheelMove3(Car *car)
 {
     Body *wheel = (Body *)car->wheels[3]->type;
     BodyState *state = &((Body *)car->body->type)->state;
-    Vec3 turning, arm, turned, speed, along, side, pos;
+    Vec3 turning, arm, turned, rolled, speed, along, side, pos;
     Vec3 vert;                              /* first the part of the speed along the normal */
     short angle = car->model->coord->angleX;
     int cosX = icos(angle) >> 2;
@@ -657,12 +666,15 @@ int wheelMove3(Car *car)
         turned.vx = (turning.vy * arm.vz - turning.vz * arm.vy) >> 12;
         turned.vy = (turning.vz * arm.vx - turning.vx * arm.vz) >> 12;
         turned.vz = (turning.vx * arm.vy - turning.vy * arm.vx) >> 12;
-        z = (turned.vz * cosX - turned.vy * sinX) >> 12;
-        turned.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
-        turned.vz = z;
-        speed.vx = state->step.vx + turned.vx;
-        speed.vy = state->step.vy + turned.vy;
-        speed.vz = state->step.vz + turned.vz;
+        rolled.vz = (turned.vz * cosX - turned.vy * sinX) >> 12;
+        rolled.vy = (turned.vz * sinX + turned.vy * cosX) >> 12;
+        rolled.vx = turned.vx;
+        speed.vy = rolled.vy;
+        speed.vz = rolled.vz;
+        speed.vx = rolled.vx;
+        speed.vx += state->step.vx;
+        speed.vy += state->step.vy;
+        speed.vz += state->step.vz;
         towards = abs(ground->polys[0]->normal.vx * speed.vx
             + ground->polys[0]->normal.vy * speed.vy
             + ground->polys[0]->normal.vz * speed.vz) >> 12;

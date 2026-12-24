@@ -152,7 +152,7 @@ int bodySet(int heap, Object *object, Body *body)
 {
     char name[64];
     short sumX = 0, sumY = 0, sumZ = 0;
-    short midX, midY, midZ;
+    int midX, midY, midZ;
     short lowX, lowY, lowZ, highY;
     short edgeZ;                /* computed five times, never used */
     SVECTOR *v;
@@ -165,11 +165,11 @@ int bodySet(int heap, Object *object, Body *body)
         sumY += v[i].vy;
         sumZ += v[i].vz;
     }
-    midX = sumX / object->type->vertexCount[0];
-    midY = sumY / object->type->vertexCount[0];
-    midZ = sumZ / object->type->vertexCount[0];
-    body->radius = squareRootInt((short)(v[0].vx - midX) * (short)(v[0].vx - midX) + (short)(v[0].vy - midY) * (short)(v[0].vy - midY)
-        + (short)(v[0].vz - midZ) * (short)(v[0].vz - midZ));
+    midX = (short)(sumX / object->type->vertexCount[0]);
+    midY = (short)(sumY / object->type->vertexCount[0]);
+    midZ = (short)(sumZ / object->type->vertexCount[0]);
+    body->radius = squareRootInt((short)(v[0].vx - midX) * (short)(v[0].vx - midX) + (short)(v[0].vz - midZ) * (short)(v[0].vz - midZ)
+        + (short)(v[0].vy - midY) * (short)(v[0].vy - midY));
     name[8] = 0;                /* the rest is never set */
     if (strcmp(name, "APA_TRAC") == 0) {
         body->state.unk12c = 960;

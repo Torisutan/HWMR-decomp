@@ -412,8 +412,8 @@ address,name,file,bytes,identical
 00432810,wheelSet3,src/cars.c,48,1
 00432840,wheelMove0,src/cars.c,1568,0
 00432e60,wheelMove1,src/cars.c,1568,1
-00433480,wheelMove2,src/cars.c,1568,0
-00433ab0,wheelMove3,src/cars.c,1568,0
+00433480,wheelMove2,src/cars.c,1584,1
+00433ab0,wheelMove3,src/cars.c,1584,1
 004340e0,bodyMove,src/cars.c,64,1
 00434120,bodyPush,src/forces.c,1168,0
 004345b0,pushesApply,src/forces.c,1936,1
