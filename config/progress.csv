@@ -522,7 +522,7 @@ address,name,file,bytes,identical
 00443c90,titleExit,src/title.cpp,80,1
 00443ce0,aiInit,src/ai.cpp,48,1
 00443d20,aiUpdate,src/ai.cpp,928,1
-004440c0,aiSteer,src/ai.cpp,288,0
+004440c0,aiSteer,src/ai.cpp,288,1
 004441e0,Records::Records,src/records.cpp,80,1
 00444230,Records::~Records,src/records.cpp,16,1
 00444240,Records::Load,src/records.cpp,240,1

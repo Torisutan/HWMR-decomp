@@ -123,15 +123,21 @@ int aiSteer(Car *car, Gate *gate)
 {
     double dirX, dirZ, wayX, wayZ, length, wayLength, turn, x, z;
 
-    dirX = car->model->coord->rot.m[0][2] / -4096.0;
-    dirZ = car->model->coord->rot.m[2][2] / -4096.0;
+    dirX = car->model->coord->rot.m[0][2];
+    dirZ = car->model->coord->rot.m[2][2];
+    dirX /= -4096.0;
+    dirZ /= -4096.0;
     length = 1.0 / sqrt(dirZ * dirZ + dirX * dirX);
+    dirX *= length;
+    dirZ *= length;
     x = car->model->coord->pos.vx - gate->x;
     z = car->model->coord->pos.vz - gate->z;
     wayLength = 1.0 / sqrt(z * z + x * x);
-    wayX = x * wayLength * 0.7 + gate->normalX * 0.3;
-    wayZ = z * wayLength * 0.7 + gate->normalZ * 0.3;
-    turn = ((atan2(wayX, wayZ) + PI) - (atan2(dirX * length, dirZ * length) + PI)) * (180.0 / PI);
+    x *= wayLength;
+    z *= wayLength;
+    wayX = x * 0.7 + gate->normalX * 0.3;
+    wayZ = z * 0.7 + gate->normalZ * 0.3;
+    turn = ((atan2(wayX, wayZ) + PI) - (atan2(dirX, dirZ) + PI)) * (180.0 / PI);
     if (turn > 180.0)
         turn -= 360.0;
     else if (turn < -180.0)

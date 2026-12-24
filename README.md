@@ -27,13 +27,13 @@ two players, Direct3D and the higher resolutions.
 
 *Generated from `config/progress.csv` by `tools/render_readme.py`.*
 
-Byte-identical: **89.2 %** of the written code bytes `##########################....`  
-Byte-identical: **96.8 %** of the written functions `#############################.`
+Byte-identical: **89.3 %** of the written code bytes `##########################....`  
+Byte-identical: **96.9 %** of the written functions `#############################.`
 
 | Stage | Functions | Code bytes |
 |---|---:|---:|
-| Byte-identical with the original | 691 (96.8 %) | 290,580 (89.2 %) |
-| Written, not yet byte-identical | 23 | 35,312 |
+| Byte-identical with the original | 692 (96.9 %) | 290,868 (89.3 %) |
+| Written, not yet byte-identical | 22 | 35,024 |
 | **Written in total** | **714** | **325,892** |
 
 Not written: 48 entries of `config/functions.csv` that are no functions of the game: empty or constant functions
@@ -43,7 +43,7 @@ without a caller, code that the compiler makes by itself (start-up functions, de
 
 | Source file | Functions byte-identical | Bytes byte-identical |
 |---|---:|---:|
-| `src/ai.cpp` | 2/3 | 77.2 % |
+| `src/ai.cpp` | 3/3 | 100.0 % |
 | `src/anim.c` | 23/23 | 100.0 % |
 | `src/body.c` | 12/12 | 100.0 % |
 | `src/camera.c` | 17/17 | 100.0 % |
