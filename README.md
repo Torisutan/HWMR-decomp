@@ -11,6 +11,8 @@ The source links to a complete `HotWheels.exe` that runs with the data of the or
 part of a race on the first track (software renderer, one player). Not tested yet: a race to its end, the other tracks,
 two players, Direct3D and the higher resolutions.
 
+**SDL port:** [hwmr-sdl](https://github.com/Torisutan/hwmr-sdl), the platform independent port based on this decompilation.
+
 ## Layout
 
 | Path | What |
